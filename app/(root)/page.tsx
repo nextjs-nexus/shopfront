@@ -2,15 +2,22 @@ import ProductList from '@/components/shared/product/product-list';
 import {
   getLatestProducts,
   getFeaturedProducts,
+  getProductBySlug,
 } from '@/lib/actions/product.actions';
 import ProductCarousel from '@/components/shared/product/product-carousel';
 import ViewAllProductsButton from '@/components/view-all-products-button';
 import IconBoxes from '@/components/icon-boxes';
 import DealCountdown from '@/components/deal-countdown';
 
+// The product promoted in the "Deal of the Month" section
+const DEAL_PRODUCT_SLUG = 'e64-flat-burr-grinder';
+
 const Homepage = async () => {
-  const latestProducts = await getLatestProducts();
-  const featuredProducts = await getFeaturedProducts();
+  const [latestProducts, featuredProducts, dealProduct] = await Promise.all([
+    getLatestProducts(),
+    getFeaturedProducts(),
+    getProductBySlug(DEAL_PRODUCT_SLUG),
+  ]);
 
   return (
     <>
@@ -19,7 +26,7 @@ const Homepage = async () => {
       )}
       <ProductList data={latestProducts} title='Newest Arrivals' limit={4} />
       <ViewAllProductsButton />
-      <DealCountdown />
+      {dealProduct && <DealCountdown product={dealProduct} />}
       <IconBoxes />
     </>
   );
