@@ -63,7 +63,7 @@ export async function addItemToCart(data: CartItem) {
       });
 
       // Revalidate product page
-      revalidatePath(`/product/${product.slug}`);
+      revalidatePath('/', 'layout');
 
       return {
         success: true,
@@ -103,7 +103,7 @@ export async function addItemToCart(data: CartItem) {
         },
       });
 
-      revalidatePath(`/product/${product.slug}`);
+      revalidatePath('/', 'layout');
 
       return {
         success: true,
@@ -123,11 +123,14 @@ export async function addItemToCart(data: CartItem) {
 export async function getMyCart() {
   // Check for cart cookie
   const sessionCartId = (await cookies()).get('sessionCartId')?.value;
-  if (!sessionCartId) throw new Error('Cart session not found');
 
   // Get session and user ID
   const session = await auth();
   const userId = session?.user?.id ? (session.user.id as string) : undefined;
+
+  // No cart cookie yet (e.g. a visitor's very first request) and not
+  // signed in: there is no cart to find
+  if (!sessionCartId && !userId) return undefined;
 
   // Get user cart from database
   const cart = await prisma.cart.findFirst({
@@ -190,7 +193,7 @@ export async function removeItemFromCart(productId: string) {
       },
     });
 
-    revalidatePath(`/product/${product.slug}`);
+    revalidatePath('/', 'layout');
 
     return {
       success: true,

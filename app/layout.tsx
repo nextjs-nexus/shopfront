@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import { APP_DESCRIPTION, APP_NAME, SERVER_URL } from '@/lib/constants/index';
 import '@/assets/styles/globals.css';
 import { ThemeProvider } from "next-themes";
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: {
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           {children}
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
