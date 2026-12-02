@@ -2,8 +2,12 @@
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { useTransition } from 'react';
-import { addItemToCart, removeItemFromCart } from '@/lib/actions/cart.actions';
-import { ArrowRight, Loader, Minus, Plus } from 'lucide-react';
+import {
+  addItemToCart,
+  deleteItemFromCart,
+  removeItemFromCart,
+} from '@/lib/actions/cart.actions';
+import { ArrowRight, Loader, Minus, Plus, Trash2 } from 'lucide-react';
 import { Cart, CartItem } from '@/types';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -82,6 +86,38 @@ function RemoveButton({ item }: { item: CartItem }) {
   );
 }
 
+function DeleteButton({ item }: { item: CartItem }) {
+  const { toast } = useToast();
+  const [isPending, startTransition] = useTransition();
+  return (
+    <Button
+      disabled={isPending}
+      variant='ghost'
+      size='icon'
+      type='button'
+      aria-label={`Remove ${item.name} from cart`}
+      title='Remove from cart'
+      className='text-muted-foreground hover:text-destructive'
+      onClick={() =>
+        startTransition(async () => {
+          const res = await deleteItemFromCart(item.productId);
+
+          toast({
+            variant: res.success ? 'default' : 'destructive',
+            description: res.message,
+          });
+        })
+      }
+    >
+      {isPending ? (
+        <Loader className='w-4 h-4 animate-spin' />
+      ) : (
+        <Trash2 className='w-4 h-4' />
+      )}
+    </Button>
+  );
+}
+
 const CartTable = ({ cart }: { cart?: Cart }) => {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -102,6 +138,9 @@ const CartTable = ({ cart }: { cart?: Cart }) => {
                   <TableHead>Item</TableHead>
                   <TableHead className='text-center'>Quantity</TableHead>
                   <TableHead className='text-right'>Price</TableHead>
+                  <TableHead className='w-12'>
+                    <span className='sr-only'>Remove</span>
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -127,6 +166,9 @@ const CartTable = ({ cart }: { cart?: Cart }) => {
                       <AddButton item={item} />
                     </TableCell>
                     <TableCell className='text-right'>${item.price}</TableCell>
+                    <TableCell className='text-right'>
+                      <DeleteButton item={item} />
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>

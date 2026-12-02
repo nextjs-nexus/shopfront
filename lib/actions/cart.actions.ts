@@ -203,3 +203,45 @@ export async function removeItemFromCart(productId: string) {
     return { success: false, message: formatError(error) };
   }
 }
+
+// Remove an item from the cart completely, whatever its quantity
+export async function deleteItemFromCart(productId: string) {
+  try {
+    // Check for cart cookie
+    const sessionCartId = (await cookies()).get('sessionCartId')?.value;
+    if (!sessionCartId) throw new Error('Cart session not found');
+
+    // Get user cart
+    const cart = await getMyCart();
+    if (!cart) throw new Error('Cart not found');
+
+    // Check for item
+    const exist = (cart.items as CartItem[]).find(
+      (x) => x.productId === productId
+    );
+    if (!exist) throw new Error('Item not found');
+
+    // Remove the whole line from the cart
+    const items = (cart.items as CartItem[]).filter(
+      (x) => x.productId !== productId
+    );
+
+    // Update cart in database
+    await prisma.cart.update({
+      where: { id: cart.id },
+      data: {
+        items: items as Prisma.CartUpdateitemsInput[],
+        ...calcPrice(items),
+      },
+    });
+
+    revalidatePath('/', 'layout');
+
+    return {
+      success: true,
+      message: `${exist.name} was removed from cart`,
+    };
+  } catch (error) {
+    return { success: false, message: formatError(error) };
+  }
+}
