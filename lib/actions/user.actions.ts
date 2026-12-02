@@ -18,6 +18,7 @@ import { PAGE_SIZE } from '../constants';
 import { revalidatePath } from 'next/cache';
 import { Prisma } from '@/lib/generated/prisma/client';
 import { getMyCart } from './cart.actions';
+import { assertAdmin } from '@/lib/auth-guard';
 
 // Sign in the user with credentials
 export async function signInWithCredentials(
@@ -45,13 +46,19 @@ export async function signInWithCredentials(
 // Sign user out
 export async function signOutUser() {
   // get current users cart and delete it so it does not persist to next user
-  const currentCart = await getMyCart();
+  try {
+    const currentCart = await getMyCart();
 
-  if (currentCart?.id) {
-    await prisma.cart.delete({ where: { id: currentCart.id } });
-  } else {
-    console.warn('No cart found for deletion.');
+    if (currentCart?.id) {
+      await prisma.cart.delete({ where: { id: currentCart.id } });
+    } else {
+      console.warn('No cart found for deletion.');
+    }
+  } catch (error) {
+    // Cart cleanup must never block signing out
+    console.warn('Cart cleanup failed during sign out:', error);
   }
+
   await signOut();
 }
 
@@ -196,6 +203,8 @@ export async function getAllUsers({
   page: number;
   query: string;
 }) {
+  await assertAdmin();
+
   const queryFilter: Prisma.UserWhereInput =
     query && query !== 'all'
       ? {
@@ -226,6 +235,8 @@ export async function getAllUsers({
 // Delete a user
 export async function deleteUser(id: string) {
   try {
+    await assertAdmin();
+
     await prisma.user.delete({ where: { id } });
 
     revalidatePath('/admin/users');
@@ -245,6 +256,8 @@ export async function deleteUser(id: string) {
 // Update a user
 export async function updateUser(user: z.infer<typeof updateUserSchema>) {
   try {
+    await assertAdmin();
+
     await prisma.user.update({
       where: { id: user.id },
       data: {

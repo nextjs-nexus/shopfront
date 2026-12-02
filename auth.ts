@@ -8,10 +8,7 @@ import { compare } from './lib/encrypt';
 import CredentialsProvider from 'next-auth/providers/credentials';
 
 export const config = {
-  pages: {
-    signIn: '/sign-in',
-    error: '/sign-in',
-  },
+  pages: authConfig.pages,
   session: {
     strategy: 'jwt' as const,
     maxAge: 30 * 24 * 60 * 60, // 30 days

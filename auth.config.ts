@@ -3,6 +3,10 @@ import type { NextAuthConfig } from 'next-auth';
 import { NextResponse } from 'next/server';
 
 export const authConfig = {
+  pages: {
+    signIn: '/sign-in',
+    error: '/sign-in',
+  },
   providers: [], // Required by NextAuthConfig type
   callbacks: {
     authorized({ request, auth }: any) {
