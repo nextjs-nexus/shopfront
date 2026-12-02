@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T18:52:14.441Z",
+  "shots": [
+    "front",
+    "back",
+    "beans",
+    "cup"
+  ],
+  "prompts": [
+    "The product is a matte stand-up coffee pouch in #C8667A with a zip-lock top, a small round degassing valve and a cream paper label. The label reads, exactly: \"KILN & CREMA\" (small spaced capitals), then \"Pink Bourbon\" (large serif italic), then \"COLOMBIA\", three roast dots, \"LIGHT ROAST\" and \"250 g\". Above the label there is a small arch-shaped kiln icon in #3A2330. Keep the exact colours and label layout of the reference illustration, but make it look like a real printed bag. Studio shot: the bag stands upright facing the camera on a seamless backdrop in a pale tint of #C8667A, with a few roasted light coffee beans scattered on the surface in front of it.",
+    "Show the back of the exact same coffee bag from the first reference photo, turned slightly to the left. The back label reads \"TASTING NOTES\", then Red grape, Hibiscus, Panela, then \"ORIGIN\" and San Agustín, Huila, Colombia. Seamless backdrop in a soft tint of #3A2330, a few beans nearby.",
+    "Close-up macro photo of freshly roasted light roast coffee beans filling the frame, shallow depth of field, rich oils and texture. A small cream card lies on the beans in the lower left, printed with \"Pink Bourbon\" in serif italic and \"RED GRAPE, HIBISCUS, PANELA\" underneath in small capitals, matching the label typography of the bag in the reference photo.",
+    "Top-down flat lay on a light oak table: the exact same coffee bag from the reference photo lies on the left, angled slightly. On the right a white ceramic cup on a saucer holds a flat white with a latte art heart, a small teaspoon on the saucer, and a few coffee beans scattered around."
+  ]
+}

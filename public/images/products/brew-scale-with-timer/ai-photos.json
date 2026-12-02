@@ -1,0 +1,14 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T19:08:59.964Z",
+  "shots": [
+    "hero",
+    "detail",
+    "scene"
+  ],
+  "prompts": [
+    "The product is a slim rectangular coffee brewing scale with a silicone top pad and a small backlit display showing 18.0 g and a 2:45 timer in a black finish, sold as the \"Brew Scale with Timer\". Match the proportions and colours of the reference illustration, but make it a real, well-made object with believable materials. Studio shot: the product stands centred on a seamless warm cream backdrop.",
+    "Close-up detail photo of the exact same product as in the reference photo, fully assembled and standing exactly as in the reference, with no parts removed, loose or lying separately. Crop tightly on its most distinctive part to show the materials and craftsmanship, shallow depth of field, same warm cream backdrop.",
+    "Lifestyle photo on a light kitchen counter in soft morning light: the exact same product from the first reference photo in use, with the coffee bag from the second reference photo standing behind it and a speckled stoneware mug of coffee beside it."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T18:53:51.503Z",
+  "shots": [
+    "front",
+    "back",
+    "beans"
+  ],
+  "prompts": [
+    "The product is a matte stand-up coffee pouch in #D49A2A with a zip-lock top, a small round degassing valve and a cream paper label. The label reads, exactly: \"KILN & CREMA\" (small spaced capitals), then \"Tarrazú\" (large serif italic), then \"COSTA RICA\", three roast dots, \"MEDIUM ROAST\" and \"250 g\". Above the label there is a small arch-shaped kiln icon in #3B2A1A. Keep the exact colours and label layout of the reference illustration, but make it look like a real printed bag. Studio shot: the bag stands upright facing the camera on a seamless backdrop in a pale tint of #D49A2A, with a few roasted medium coffee beans scattered on the surface in front of it.",
+    "Show the back of the exact same coffee bag from the first reference photo, turned slightly to the left. The back label reads \"TASTING NOTES\", then Apricot, Honey, Cocoa nib, then \"ORIGIN\" and Tarrazú, Costa Rica. Seamless backdrop in a soft tint of #3B2A1A, a few beans nearby.",
+    "Close-up macro photo of freshly roasted medium roast coffee beans filling the frame, shallow depth of field, rich oils and texture. A small cream card lies on the beans in the lower left, printed with \"Tarrazú\" in serif italic and \"APRICOT, HONEY, COCOA NIB\" underneath in small capitals, matching the label typography of the bag in the reference photo."
+  ]
+}

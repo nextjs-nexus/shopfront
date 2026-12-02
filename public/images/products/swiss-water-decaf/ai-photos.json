@@ -1,0 +1,14 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T18:58:51.579Z",
+  "shots": [
+    "front",
+    "back",
+    "cup"
+  ],
+  "prompts": [
+    "The product is a matte stand-up coffee pouch in #6E8B87 with a zip-lock top, a small round degassing valve and a cream paper label. The label reads, exactly: \"KILN & CREMA\" (small spaced capitals), then \"Decaf\" (large serif italic), then \"SWISS WATER\", three roast dots, \"MEDIUM ROAST\" and \"250 g\". Above the label there is a small arch-shaped kiln icon in #F4EBDD. Keep the exact colours and label layout of the reference illustration, but make it look like a real printed bag. Studio shot: the bag stands upright facing the camera on a seamless backdrop in a pale tint of #6E8B87, with a few roasted medium coffee beans scattered on the surface in front of it.",
+    "Show the back of the exact same coffee bag from the first reference photo, turned slightly to the left. The back label reads \"TASTING NOTES\", then Brown sugar, Walnut, Plum, then \"ORIGIN\" and Cauca, Colombia. Seamless backdrop in a soft tint of #F4EBDD, a few beans nearby.",
+    "Top-down flat lay on a light oak table: the exact same coffee bag from the reference photo lies on the left, angled slightly. On the right a white ceramic cup on a saucer holds a flat white with a latte art heart, a small teaspoon on the saucer, and a few coffee beans scattered around."
+  ]
+}

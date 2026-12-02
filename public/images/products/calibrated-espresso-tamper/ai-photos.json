@@ -1,0 +1,14 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T19:11:36.187Z",
+  "shots": [
+    "hero",
+    "alt",
+    "detail"
+  ],
+  "prompts": [
+    "The product is a calibrated espresso tamper with a flat polished stainless steel base and a rounded solid walnut handle, sold as the \"Calibrated Espresso Tamper\". Match the proportions and colours of the reference illustration, but make it a real, well-made object with believable materials. Studio shot: the product stands centred on a seamless warm cream backdrop.",
+    "The exact same product as in the reference photo, turned slightly, on a seamless backdrop in #EADFCF, with a few roasted coffee beans on the surface.",
+    "Close-up detail photo of the exact same product as in the reference photo, fully assembled and standing exactly as in the reference, with no parts removed, loose or lying separately. Crop tightly on its most distinctive part to show the materials and craftsmanship, shallow depth of field, same warm cream backdrop."
+  ]
+}

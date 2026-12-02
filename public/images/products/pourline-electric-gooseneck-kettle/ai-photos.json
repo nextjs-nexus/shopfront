@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T19:07:36.207Z",
+  "shots": [
+    "hero",
+    "alt",
+    "detail",
+    "scene"
+  ],
+  "prompts": [
+    "The product is an electric gooseneck pour-over kettle with a thin curved spout, a walnut lid knob, a handle with a walnut grip, standing on a heating base with a small temperature display in a matte black finish, sold as the \"Pourline Electric Gooseneck Kettle\". Match the proportions and colours of the reference illustration, but make it a real, well-made object with believable materials. Studio shot: the product stands centred on a seamless warm cream backdrop.",
+    "The exact same product as in the reference photo, but in a cream finish, centred on a seamless backdrop in #E9DFD0, with a few roasted coffee beans on the surface.",
+    "Close-up detail photo of the exact same product as in the reference photo, fully assembled and standing exactly as in the reference, with no parts removed, loose or lying separately. Crop tightly on its most distinctive part to show the materials and craftsmanship, shallow depth of field, same warm cream backdrop.",
+    "Lifestyle photo on a light kitchen counter in soft morning light: the exact same product from the first reference photo in use, with the coffee bag from the second reference photo standing behind it and a speckled stoneware mug of coffee beside it."
+  ]
+}

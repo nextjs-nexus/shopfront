@@ -1,0 +1,12 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T19:15:43.749Z",
+  "shots": [
+    "hero",
+    "alt"
+  ],
+  "prompts": [
+    "The product is a neat fanned stack of cone-shaped paper coffee filters with crimped seams in a white finish, sold as the \"Cone Paper Filters\". Match the proportions of the reference illustration, but make it a real, well-made object with believable materials. Its finish must be white, even where the illustration uses another colour. Studio shot: the product stands centred on a seamless warm cream backdrop.",
+    "The exact same product as in the reference photo, but in a natural finish, centred on a seamless backdrop in #D7DCCB, with a few roasted coffee beans on the surface."
+  ]
+}

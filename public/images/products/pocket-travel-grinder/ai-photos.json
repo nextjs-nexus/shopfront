@@ -1,0 +1,12 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T19:05:59.875Z",
+  "shots": [
+    "hero",
+    "alt"
+  ],
+  "prompts": [
+    "The product is a slim cylindrical manual travel coffee grinder with a folding crank handle and a small wooden knob in a matte black finish, sold as the \"Pocket Travel Grinder\". Match the proportions and colours of the reference illustration, but make it a real, well-made object with believable materials. Studio shot: the product stands centred on a seamless warm cream backdrop.",
+    "The exact same product as in the reference photo, turned slightly, on a seamless backdrop in #DDE6D8, with a few roasted coffee beans on the surface."
+  ]
+}

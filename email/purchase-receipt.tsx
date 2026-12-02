@@ -14,7 +14,7 @@ import {
 } from '@react-email/components';
 import { Order } from '@/types';
 import { formatCurrency } from '@/lib/utils';
-import sampleData from '@/db/sample-data';
+import { buildSampleData } from '@/db/sample-data';
 
 PurchaseReceiptEmail.PreviewProps = {
   order: {
@@ -37,15 +37,17 @@ PurchaseReceiptEmail.PreviewProps = {
     taxPrice: '10',
     shippingPrice: '10',
     itemsPrice: '80',
-    orderitems: sampleData.products.map((x) => ({
-      name: x.name,
-      orderId: '123',
-      productId: '123',
-      slug: x.slug,
-      qty: x.stock,
-      image: x.images[0],
-      price: x.price.toString(),
-    })),
+    orderitems: buildSampleData()
+      .products.slice(0, 3)
+      .map((x) => ({
+        name: x.name,
+        orderId: '123',
+        productId: x.id,
+        slug: x.slug,
+        qty: 1,
+        image: x.images[0],
+        price: x.price.toFixed(2),
+      })),
     isDelivered: true,
     deliveredAt: new Date(),
     isPaid: true,

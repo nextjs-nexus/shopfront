@@ -1,0 +1,14 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T19:03:15.989Z",
+  "shots": [
+    "hero",
+    "alt",
+    "scene"
+  ],
+  "prompts": [
+    "The product is a French press with a clear glass beaker in a metal frame, a lid with a round knob on a plunger rod, and a curved handle in a brushed steel finish, sold as the \"Steep French Press\". Match the proportions and colours of the reference illustration, but make it a real, well-made object with believable materials. Studio shot: the product stands centred on a seamless warm cream backdrop.",
+    "The exact same product as in the reference photo, but in a matte black finish, centred on a seamless backdrop in #DCD3E3, with a few roasted coffee beans on the surface.",
+    "Lifestyle photo on a light kitchen counter in soft morning light: the exact same product from the first reference photo in use, with the coffee bag from the second reference photo standing behind it and a speckled stoneware mug of coffee beside it."
+  ]
+}

@@ -9,6 +9,7 @@ import { getMyCart } from '@/lib/actions/cart.actions';
 import ReviewList from './review-list';
 import { auth } from '@/auth';
 import Rating from '@/components/shared/product/rating';
+import { blurProps } from '@/lib/image-placeholders';
 
 const ProductDetailsPage = async (props: {
   params: Promise<{ slug: string }>;
@@ -29,7 +30,13 @@ const ProductDetailsPage = async (props: {
         <div className='grid grid-cols-1 md:grid-cols-5'>
           {/* Images Column */}
           <div className='col-span-2'>
-            <ProductImages images={product.images} />
+            <ProductImages
+              alt={product.name}
+              images={product.images.map((src) => ({
+                src,
+                blurDataURL: blurProps(src).blurDataURL,
+              }))}
+            />
           </div>
           {/* Details Column */}
           <div className='col-span-2 p-5'>

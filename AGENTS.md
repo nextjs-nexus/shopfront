@@ -1,3 +1,9 @@
+# Project Instructions
+
+- Always keep normal code formatting. Do not put code into a single line.
+- If CSS is needed anywhere, use Tailwind classes.
+- Whenever possible please use server components, not the client ones.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

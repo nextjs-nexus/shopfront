@@ -49,3 +49,6 @@ yarn-error.log*
 next-env.d.ts
 
 /lib/generated/prisma
+
+# AI product photos waiting for review (scripts/generate-ai-photos.ts)
+/.ai-photos/

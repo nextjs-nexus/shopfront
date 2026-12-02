@@ -1,0 +1,12 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T19:12:56.078Z",
+  "shots": [
+    "hero",
+    "alt"
+  ],
+  "prompts": [
+    "The product is a heavy espresso knock box with a rubber-wrapped bar across the top opening and a few spent coffee pucks inside in a matte black finish, sold as the \"Barista Knock Box\". Match the proportions and colours of the reference illustration, but make it a real, well-made object with believable materials. Studio shot: the product stands centred on a seamless warm cream backdrop.",
+    "The exact same product as in the reference photo, turned slightly, on a seamless backdrop in #E2D9CC, with a few roasted coffee beans on the surface."
+  ]
+}

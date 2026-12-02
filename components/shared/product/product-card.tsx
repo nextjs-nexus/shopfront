@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import ProductPrice from './product-price';
 import { Product } from '@/types';
 import Rating from './rating';
+import { blurProps } from '@/lib/image-placeholders';
 
 const ProductCard = ({ product }: { product: Product }) => {
   return (
@@ -15,7 +16,7 @@ const ProductCard = ({ product }: { product: Product }) => {
             alt={product.name}
             height={300}
             width={300}
-            priority={true}
+            {...blurProps(product.images[0])}
           />
         </Link>
       </CardHeader>

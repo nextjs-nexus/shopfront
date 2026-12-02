@@ -24,6 +24,23 @@ export const prisma = new PrismaClient({ adapter }).$extends({
           return product.rating.toString();
         },
       },
+      compareAtPrice: {
+        compute(product) {
+          return product.compareAtPrice?.toString() ?? null;
+        },
+      },
+    },
+    productVariant: {
+      price: {
+        compute(variant) {
+          return variant.price.toString();
+        },
+      },
+      compareAtPrice: {
+        compute(variant) {
+          return variant.compareAtPrice?.toString() ?? null;
+        },
+      },
     },
     cart: {
       itemsPrice: {

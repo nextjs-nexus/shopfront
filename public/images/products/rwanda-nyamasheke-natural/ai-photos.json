@@ -1,0 +1,12 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T18:54:24.716Z",
+  "shots": [
+    "front",
+    "beans"
+  ],
+  "prompts": [
+    "The product is a matte stand-up coffee pouch in #9E3B2E with a zip-lock top, a small round degassing valve and a cream paper label. The label reads, exactly: \"KILN & CREMA\" (small spaced capitals), then \"Nyamasheke\" (large serif italic), then \"RWANDA\", three roast dots, \"LIGHT ROAST\" and \"250 g\". Above the label there is a small arch-shaped kiln icon in #F2D0A9. Keep the exact colours and label layout of the reference illustration, but make it look like a real printed bag. Studio shot: the bag stands upright facing the camera on a seamless backdrop in a pale tint of #9E3B2E, with a few roasted light coffee beans scattered on the surface in front of it.",
+    "Close-up macro photo of freshly roasted light roast coffee beans filling the frame, shallow depth of field, rich oils and texture. A small cream card lies on the beans in the lower left, printed with \"Nyamasheke\" in serif italic and \"STRAWBERRY, ROOIBOS, DARK CHERRY\" underneath in small capitals, matching the label typography of the bag in the reference photo."
+  ]
+}

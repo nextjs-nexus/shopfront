@@ -1,0 +1,14 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T19:14:40.940Z",
+  "shots": [
+    "hero",
+    "alt",
+    "scene"
+  ],
+  "prompts": [
+    "The product is a classic eight-sided aluminium stovetop espresso pot with a black heat-proof handle and black lid knob, sold as the \"Ridge Stovetop Espresso Pot\". Match the proportions of the reference illustration, but make it a real, well-made object with believable materials. Studio shot: the product stands centred on a seamless warm cream backdrop.",
+    "The exact same product as in the reference photo, turned slightly, on a seamless backdrop in #F0D9C4, with a few roasted coffee beans on the surface.",
+    "Lifestyle photo on a light kitchen counter in soft morning light: the exact same product from the first reference photo in use, with the coffee bag from the second reference photo standing behind it and a speckled stoneware mug of coffee beside it."
+  ]
+}

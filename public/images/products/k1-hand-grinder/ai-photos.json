@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3-pro-image",
+  "generatedAt": "2026-12-02T18:31:19.211Z",
+  "shots": [
+    "hero",
+    "alt",
+    "detail",
+    "scene"
+  ],
+  "prompts": [
+    "The product is a cylindrical aluminium manual coffee grinder with a diamond-knurled grip band, a folding steel crank arm on top and a turned walnut knob in a graphite finish, sold as the \"K1 Hand Grinder\". Match the proportions and colours of the reference illustration, but make it a real, well-made object with believable materials. Studio shot: the product stands centred on a seamless warm cream backdrop.",
+    "The exact same product as in the reference photo, but in a sand finish, centred on a seamless backdrop in #E3D5C1, with a few roasted coffee beans on the surface.",
+    "Close-up detail photo of the exact same product as in the reference photo, fully assembled and standing exactly as in the reference, with no parts removed, loose or lying separately. Crop tightly on its most distinctive part to show the materials and craftsmanship, shallow depth of field, same warm cream backdrop.",
+    "Lifestyle photo on a light kitchen counter in soft morning light: the exact same product from the first reference photo in use, with the coffee bag from the second reference photo standing behind it and a speckled stoneware mug of coffee beside it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "generatedAt": "2026-12-02T19:17:45.641Z",
+  "shots": [
+    "hero",
+    "alt"
+  ],
+  "prompts": [
+    "The product is a stainless steel stovetop gooseneck kettle with a thin curved spout, a small dial thermometer in the lid and exactly one handle: a single black arch over the top of the lid, with no handle on the side or back, sold as the \"Stovetop Gooseneck Kettle\". Match the proportions of the reference illustration, but make it a real, well-made object with believable materials. Studio shot: the product stands centred on a seamless warm cream backdrop.",
+    "The exact same product as in the reference photo (a stainless steel stovetop gooseneck kettle with a thin curved spout, a small dial thermometer in the lid and exactly one handle: a single black arch over the top of the lid, with no handle on the side or back), turned slightly, on a seamless backdrop in #DCE5E1, with a few roasted coffee beans on the surface."
+  ]
+}
