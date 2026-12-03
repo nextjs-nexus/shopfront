@@ -14,6 +14,7 @@
     "db:seed": "tsx db/seed.ts",
     "images:generate": "tsx scripts/generate-product-images.ts",
     "photos:generate": "tsx scripts/generate-ai-photos.ts",
+    "user:make-admin": "tsx scripts/make-admin.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

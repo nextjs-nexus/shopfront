@@ -18,7 +18,7 @@ import { PAGE_SIZE } from '../constants';
 import { revalidatePath } from 'next/cache';
 import { Prisma } from '@/lib/generated/prisma/client';
 import { getMyCart } from './cart.actions';
-import { assertAdmin } from '@/lib/auth-guard';
+import { assertAdmin, assertAdminCanWrite } from '@/lib/auth-guard';
 
 // Sign in the user with credentials
 export async function signInWithCredentials(
@@ -235,7 +235,7 @@ export async function getAllUsers({
 // Delete a user
 export async function deleteUser(id: string) {
   try {
-    await assertAdmin();
+    await assertAdminCanWrite();
 
     await prisma.user.delete({ where: { id } });
 
@@ -256,7 +256,7 @@ export async function deleteUser(id: string) {
 // Update a user
 export async function updateUser(user: z.infer<typeof updateUserSchema>) {
   try {
-    await assertAdmin();
+    await assertAdminCanWrite();
 
     await prisma.user.update({
       where: { id: user.id },

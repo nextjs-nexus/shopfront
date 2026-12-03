@@ -7,10 +7,19 @@ export const SERVER_URL =
 export const LATEST_PRODUCTS_LIMIT =
   Number(process.env.LATEST_PRODUCTS_LIMIT) || 4;
 
-export const signInDefaultValues = {
-  email: 'admin@example.com',
+// Shared demo accounts, created by db/seed.ts and listed on the sign-in page.
+// The customer can shop and pay in test mode; the admin is read-only.
+export const DEMO_CUSTOMER = {
+  email: 'user@example.com',
   password: '123456',
 };
+
+export const DEMO_ADMIN = {
+  email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL || 'admin@example.com',
+  password: '123456',
+};
+
+export const signInDefaultValues = DEMO_CUSTOMER;
 
 export const signUpDefaultValues = {
   name: '',

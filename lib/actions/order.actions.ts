@@ -12,7 +12,7 @@ import { paypal } from '../paypal';
 import { revalidatePath } from 'next/cache';
 import { PAGE_SIZE } from '../constants';
 import { Prisma } from '@/lib/generated/prisma/client';
-import { assertAdmin } from '@/lib/auth-guard';
+import { assertAdmin, assertAdminCanWrite } from '@/lib/auth-guard';
 import { updateOrderToPaid } from '@/lib/order-payment';
 
 // Create order and create the order items
@@ -328,7 +328,7 @@ export async function getAllOrders({
 // Delete an order
 export async function deleteOrder(id: string) {
   try {
-    await assertAdmin();
+    await assertAdminCanWrite();
 
     await prisma.order.delete({ where: { id } });
 
@@ -346,7 +346,7 @@ export async function deleteOrder(id: string) {
 // Update COD order to paid
 export async function updateOrderToPaidCOD(orderId: string) {
   try {
-    await assertAdmin();
+    await assertAdminCanWrite();
 
     await updateOrderToPaid({ orderId });
 
@@ -361,7 +361,7 @@ export async function updateOrderToPaidCOD(orderId: string) {
 // Update COD order to delivered
 export async function deliverOrder(orderId: string) {
   try {
-    await assertAdmin();
+    await assertAdminCanWrite();
 
     const order = await prisma.order.findFirst({
       where: {

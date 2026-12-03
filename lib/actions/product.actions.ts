@@ -6,7 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { insertProductSchema, updateProductSchema } from '../validators';
 import { z } from 'zod';
 import { Prisma } from '@/lib/generated/prisma/client';
-import { assertAdmin } from '@/lib/auth-guard';
+import { assertAdminCanWrite } from '@/lib/auth-guard';
 
 // Get latest products
 export async function getLatestProducts() {
@@ -117,7 +117,7 @@ export async function getAllProducts({
 // Delete a product
 export async function deleteProduct(id: string) {
   try {
-    await assertAdmin();
+    await assertAdminCanWrite();
 
     const productExists = await prisma.product.findFirst({
       where: { id },
@@ -141,7 +141,7 @@ export async function deleteProduct(id: string) {
 // Create a product
 export async function createProduct(data: z.infer<typeof insertProductSchema>) {
   try {
-    await assertAdmin();
+    await assertAdminCanWrite();
 
     const product = insertProductSchema.parse(data);
     await prisma.product.create({ data: product });
@@ -160,7 +160,7 @@ export async function createProduct(data: z.infer<typeof insertProductSchema>) {
 // Update a product
 export async function updateProduct(data: z.infer<typeof updateProductSchema>) {
   try {
-    await assertAdmin();
+    await assertAdminCanWrite();
 
     const product = updateProductSchema.parse(data);
     const productExists = await prisma.product.findFirst({
