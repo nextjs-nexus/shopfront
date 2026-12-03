@@ -21,9 +21,9 @@ export function formatNumberWithDecimal(num: number): string {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function formatError(error: any) {
   if (error.name === 'ZodError') {
-    // Handle Zod error
-    const fieldErrors = Object.keys(error.errors).map(
-      (field) => error.errors[field].message
+    // Handle Zod error (Zod 4 lists them under `issues`)
+    const fieldErrors = error.issues.map(
+      (issue: { message: string }) => issue.message
     );
 
     return fieldErrors.join('. ');
