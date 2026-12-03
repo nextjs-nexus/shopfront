@@ -146,7 +146,7 @@ const OrderDetailsTable = ({
         <div className='col-span-2 space-4-y overlow-x-auto'>
           <Card>
             <CardContent className='p-4 gap-4'>
-              <h2 className='pb-4 text-2xl'>Payment Method</h2>
+              <h2 className='pb-4 font-sans text-xl font-medium tracking-normal'>Payment Method</h2>
               <p className='mb-2'>{paymentMethod}</p>
               {isPaid ? (
                 <Badge variant='secondary'>
@@ -159,7 +159,7 @@ const OrderDetailsTable = ({
           </Card>
           <Card className='my-2'>
             <CardContent className='p-4 gap-4'>
-              <h2 className='pb-4 text-2xl'>Shipping Address</h2>
+              <h2 className='pb-4 font-sans text-xl font-medium tracking-normal'>Shipping Address</h2>
               <p>{shippingAddress.fullName}</p>
               <p className='mb-2'>
                 {shippingAddress.streetAddress}, {shippingAddress.city}
@@ -176,7 +176,7 @@ const OrderDetailsTable = ({
           </Card>
           <Card>
             <CardContent className='p-4 gap-4'>
-              <h2 className='pb-4 text-2xl'>Order Items</h2>
+              <h2 className='pb-4 font-sans text-xl font-medium tracking-normal'>Order Items</h2>
               <Table>
                 <TableHeader>
                   <TableRow>

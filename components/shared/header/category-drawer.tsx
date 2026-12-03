@@ -34,7 +34,7 @@ const CategoryDrawer = async () => {
                     href={`/search?category=${encodeURIComponent(x.category)}`}
                     className='group flex items-center justify-between gap-4 py-4 transition-[padding] duration-300 hover:pl-2'
                   >
-                    <span className='font-heading text-xl font-medium'>{x.category}</span>
+                    <span className='text-lg font-medium'>{x.category}</span>
                     <span className='flex items-center gap-3 text-sm text-muted-foreground'>
                       {x._count}
                       <ArrowRight className='size-4 -translate-x-1 opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100' />

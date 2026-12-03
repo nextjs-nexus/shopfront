@@ -47,7 +47,7 @@ const ProductCard = ({
         )}
       </div>
       <div className='flex flex-col gap-1.5'>
-        <h3 className='text-2xl leading-tight'>
+        <h3 className='font-sans text-xl font-medium leading-snug tracking-normal'>
           {/* The stretched link makes the whole card clickable */}
           <Link href={href} className='after:absolute after:inset-0'>
             {product.name}

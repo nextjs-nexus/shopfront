@@ -171,7 +171,7 @@ const CartTable = ({ cart }: { cart?: Cart }) => {
                             className='size-18 object-cover transition-transform duration-500 group-hover:scale-105'
                           />
                         </span>
-                        <span className='font-heading text-xl font-medium link-draw'>{item.name}</span>
+                        <span className='text-lg font-medium link-draw'>{item.name}</span>
                       </Link>
                     </TableCell>
                     <TableCell>

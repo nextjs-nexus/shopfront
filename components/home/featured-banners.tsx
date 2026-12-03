@@ -38,7 +38,7 @@ const FeaturedBanners = ({ products }: { products: Product[] }) => {
             {...blurProps(product.banner!)}
           />
           <span className='absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-foam/95 py-2.5 pr-4 pl-5 text-espresso shadow-sm md:bottom-6 md:left-6'>
-            <span className='font-heading text-xl font-medium md:text-2xl'>{product.name}</span>
+            <span className='text-lg font-medium md:text-xl'>{product.name}</span>
             <ArrowRight className='size-4 transition-transform duration-300 group-hover:translate-x-1' />
           </span>
         </Link>
