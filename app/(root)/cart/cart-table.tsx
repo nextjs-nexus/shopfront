@@ -33,6 +33,8 @@ function AddButton({ item }: { item: CartItem }) {
     <Button
       disabled={isPending}
       variant='outline'
+      size='icon'
+      aria-label={`Add one ${item.name}`}
       type='button'
       onClick={() =>
         startTransition(async () => {
@@ -63,6 +65,8 @@ function RemoveButton({ item }: { item: CartItem }) {
     <Button
       disabled={isPending}
       variant='outline'
+      size='icon'
+      aria-label={`Remove one ${item.name}`}
       type='button'
       onClick={() =>
         startTransition(async () => {
@@ -124,14 +128,21 @@ const CartTable = ({ cart }: { cart?: Cart }) => {
 
   return (
     <>
-      <h1 className='py-4 h2-bold'>Shopping Cart</h1>
+      <h1 className='h1-bold mb-10'>
+        Your <i>cart</i>
+      </h1>
       {!cart || cart.items.length === 0 ? (
-        <div>
-          Cart is empty. <Link href='/'>Go Shopping</Link>
+        <div className='flex flex-col items-start gap-6 rounded-xl border border-dashed border-border p-10'>
+          <p className='text-lg text-muted-foreground'>
+            Your cart is empty. This week&rsquo;s roast is waiting.
+          </p>
+          <Button asChild>
+            <Link href='/search?category=Single Origin Coffee'>Shop coffee</Link>
+          </Button>
         </div>
       ) : (
-        <div className='grid md:grid-cols-4 md:gap-5'>
-          <div className='overflow-x-auto md:col-span-3'>
+        <div className='grid gap-8 lg:grid-cols-[1fr_340px] lg:gap-12'>
+          <div className='overflow-x-auto'>
             <Table>
               <TableHeader>
                 <TableRow>
@@ -149,23 +160,31 @@ const CartTable = ({ cart }: { cart?: Cart }) => {
                     <TableCell>
                       <Link
                         href={`/product/${item.slug}`}
-                        className='flex items-center'
+                        className='group flex items-center gap-4'
                       >
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          width={50}
-                          height={50}
-                        />
-                        <span className='px-2'>{item.name}</span>
+                        <span className='overflow-hidden rounded-lg bg-milk'>
+                          <Image
+                            src={item.image}
+                            alt=''
+                            width={72}
+                            height={72}
+                            className='size-18 object-cover transition-transform duration-500 group-hover:scale-105'
+                          />
+                        </span>
+                        <span className='font-heading text-xl font-medium link-draw'>{item.name}</span>
                       </Link>
                     </TableCell>
-                    <TableCell className='flex-center gap-2'>
-                      <RemoveButton item={item} />
-                      <span>{item.qty}</span>
-                      <AddButton item={item} />
+                    <TableCell>
+                      <div className='flex-center gap-2'>
+                        <RemoveButton item={item} />
+                        <span key={item.qty} className='min-w-6 animate-pop text-center tabular-nums'>
+                          {item.qty}
+                        </span>
+                        <AddButton item={item} />
+                      </div>
                     </TableCell>
-                    <TableCell className='text-right'>${item.price}</TableCell>
+                    <TableCell className='text-right tabular-nums'>${item.price}</TableCell>
+
                     <TableCell className='text-right'>
                       <DeleteButton item={item} />
                     </TableCell>
@@ -175,15 +194,18 @@ const CartTable = ({ cart }: { cart?: Cart }) => {
             </Table>
           </div>
 
-          <Card>
-            <CardContent className='p-4 gap-4'>
-              <div className='pb-3 text-xl'>
-                Subtotal ({cart.items.reduce((a, c) => a + c.qty, 0)}):
-                <span className='font-bold'>
+          <Card className='h-fit lg:sticky lg:top-28'>
+            <CardContent className='flex flex-col gap-6'>
+              <div className='flex items-baseline justify-between gap-4'>
+                <span className='text-muted-foreground'>
+                  Subtotal ({cart.items.reduce((a, c) => a + c.qty, 0)} items)
+                </span>
+                <span className='font-heading font-medium text-3xl'>
                   {formatCurrency(cart.itemsPrice)}
                 </span>
               </div>
               <Button
+                size='lg'
                 className='w-full'
                 disabled={isPending}
                 onClick={() =>
@@ -195,7 +217,7 @@ const CartTable = ({ cart }: { cart?: Cart }) => {
                 ) : (
                   <ArrowRight className='w-4 h-4' />
                 )}{' '}
-                Proceed to Checkout
+                Proceed to checkout
               </Button>
             </CardContent>
           </Card>

@@ -31,7 +31,7 @@ const AddToCart = ({ cart, item }: { cart?: Cart; item: CartItem }) => {
         description: res.message,
         action: (
           <ToastAction
-            className='bg-primary text-white hover:bg-gray-800'
+            className='rounded-full bg-primary text-primary-foreground hover:bg-primary/90'
             altText='Go To Cart'
             onClick={() => router.push('/cart')}
           >
@@ -61,16 +61,30 @@ const AddToCart = ({ cart, item }: { cart?: Cart; item: CartItem }) => {
     cart && cart.items.find((x) => x.productId === item.productId);
 
   return existItem ? (
-    <div>
-      <Button type='button' variant='outline' onClick={handleRemoveFromCart}>
+    <div className='flex items-center gap-3'>
+      <Button
+        type='button'
+        variant='outline'
+        size='icon'
+        aria-label='Remove one'
+        onClick={handleRemoveFromCart}
+      >
         {isPending ? (
           <Loader className='w-4 h-4 animate-spin' />
         ) : (
           <Minus className='w-4 h-4' />
         )}
       </Button>
-      <span className='px-2'>{existItem.qty}</span>
-      <Button type='button' variant='outline' onClick={handleAddToCart}>
+      <span key={existItem.qty} className='min-w-8 animate-pop text-center text-lg font-medium tabular-nums'>
+        {existItem.qty}
+      </span>
+      <Button
+        type='button'
+        variant='outline'
+        size='icon'
+        aria-label='Add one more'
+        onClick={handleAddToCart}
+      >
         {isPending ? (
           <Loader className='w-4 h-4 animate-spin' />
         ) : (
@@ -79,13 +93,13 @@ const AddToCart = ({ cart, item }: { cart?: Cart; item: CartItem }) => {
       </Button>
     </div>
   ) : (
-    <Button className='w-full' type='button' onClick={handleAddToCart}>
+    <Button className='w-full' size='lg' type='button' onClick={handleAddToCart}>
       {isPending ? (
         <Loader className='w-4 h-4 animate-spin' />
       ) : (
         <Plus className='w-4 h-4' />
       )}{' '}
-      Add To Cart
+      Add to cart
     </Button>
   );
 };

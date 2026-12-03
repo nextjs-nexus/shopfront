@@ -30,16 +30,19 @@ const MainNav = ({
   const pathname = usePathname();
   return (
     <nav
-      className={cn('flex items-center space-x-4 lg:space-x-6', className)}
+      className={cn('flex flex-wrap items-center gap-1', className)}
       {...props}
     >
       {links.map((item) => (
         <Link
           key={item.href}
           href={item.href}
+          aria-current={pathname.includes(item.href) ? 'page' : undefined}
           className={cn(
-            'text-sm font-medium transition-colors hover:text-primary',
-            pathname.includes(item.href) ? '' : 'text-muted-foreground'
+            'rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200',
+            pathname.includes(item.href)
+              ? 'bg-secondary text-foreground'
+              : 'text-muted-foreground hover:text-foreground'
           )}
         >
           {item.title}

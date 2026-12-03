@@ -48,7 +48,7 @@ const CountdownTimer = () => {
 
   return (
     <ul
-      className='grid grid-cols-4 gap-2'
+      className='grid max-w-md grid-cols-4 gap-2'
       aria-label='Time left on this deal'
     >
       <StatBox label='Days' value={time?.days} />
@@ -61,11 +61,11 @@ const CountdownTimer = () => {
 
 // Shows "--" until the first tick, so the layout doesn't jump on load
 const StatBox = ({ label, value }: { label: string; value?: number }) => (
-  <li className='rounded-lg border p-3 text-center'>
-    <p className='text-3xl font-bold tabular-nums'>
+  <li className='rounded-lg border border-espresso/15 bg-foam/40 p-3 text-center'>
+    <p className='font-heading font-medium text-4xl tabular-nums'>
       {value === undefined ? '--' : String(value).padStart(2, '0')}
     </p>
-    <p className='text-sm text-muted-foreground'>{label}</p>
+    <p className='text-xs uppercase tracking-[0.12em] text-roast'>{label}</p>
   </li>
 );
 

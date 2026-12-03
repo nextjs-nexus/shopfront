@@ -5,6 +5,8 @@ import {
   getAllCategories,
 } from '@/lib/actions/product.actions';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
+import Pagination from '@/components/shared/pagination';
 
 const prices = [
   {
@@ -124,123 +126,171 @@ const SearchPage = async (props: {
 
   const categories = await getAllCategories();
 
+  const hasQuery = q !== 'all' && q !== '';
+  const hasCategory = category !== 'all' && category !== '';
+  const isFiltered =
+    hasQuery || hasCategory || rating !== 'all' || price !== 'all';
+  const heading = hasCategory ? category : hasQuery ? `“${q}”` : 'All products';
+
   return (
-    <div className='grid md:grid-cols-5 md:gap-5'>
-      <div className='filter-links'>
-        {/* Category Links */}
-        <div className='text-xl mb-2 mt-3'>Department</div>
-        <div>
-          <ul className='space-y-1'>
-            <li>
-              <Link
-                className={`${
-                  (category === 'all' || category === '') && 'font-bold'
-                }`}
-                href={getFilterUrl({ c: 'all' })}
-              >
-                Any
-              </Link>
-            </li>
-            {categories.map((x) => (
-              <li key={x.category}>
-                <Link
-                  className={`${category === x.category && 'font-bold'}`}
-                  href={getFilterUrl({ c: x.category })}
-                >
-                  {x.category}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {/* Price Links */}
-        <div className='text-xl mb-2 mt-8'>Price</div>
-        <div>
-          <ul className='space-y-1'>
-            <li>
-              <Link
-                className={`${price === 'all' && 'font-bold'}`}
-                href={getFilterUrl({ p: 'all' })}
-              >
-                Any
-              </Link>
-            </li>
-            {prices.map((p) => (
-              <li key={p.value}>
-                <Link
-                  className={`${price === p.value && 'font-bold'}`}
-                  href={getFilterUrl({ p: p.value })}
-                >
-                  {p.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {/* Rating Links */}
-        <div className='text-xl mb-2 mt-8'>Customer Ratings</div>
-        <div>
-          <ul className='space-y-1'>
-            <li>
-              <Link
-                className={`${rating === 'all' && 'font-bold'}`}
-                href={getFilterUrl({ r: 'all' })}
-              >
-                Any
-              </Link>
-            </li>
-            {ratings.map((r) => (
-              <li key={r}>
-                <Link
-                  className={`${rating === r.toString() && 'font-bold'}`}
-                  href={getFilterUrl({ r: `${r}` })}
-                >
-                  {`${r} stars & up`}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <div className='flex flex-col gap-10'>
+      <div className='flex flex-col gap-3 border-b border-border pb-8'>
+        <p className='text-sm uppercase tracking-[0.18em] text-muted-foreground'>
+          {hasQuery && hasCategory ? `Results for “${q}” in` : 'Shop'}
+        </p>
+        <h1 className='h1-bold'>{heading}</h1>
+        <p className='text-muted-foreground'>
+          {products.data.length === 0
+            ? 'Nothing matches these filters yet.'
+            : `${products.totalPages > 1 ? 'Page ' + page + ' of ' + products.totalPages + ' · ' : ''}${products.data.length} shown`}
+        </p>
       </div>
-      <div className='md:col-span-4 space-y-4'>
-        <div className='flex-between flex-col md:flex-row my-4'>
-          <div className='flex items-center'>
-            {q !== 'all' && q !== '' && 'Query: ' + q}
-            {category !== 'all' && category !== '' && 'Category: ' + category}
-            {price !== 'all' && ' Price: ' + price}
-            {rating !== 'all' && ' Rating: ' + rating + ' stars & up'}
-            &nbsp;
-            {(q !== 'all' && q !== '') ||
-            (category !== 'all' && category !== '') ||
-            rating !== 'all' ||
-            price !== 'all' ? (
-              <Button variant={'link'} asChild>
-                <Link href='/search'>Clear</Link>
-              </Button>
-            ) : null}
-          </div>
-          <div>
-            Sort by{' '}
-            {sortOrders.map((s) => (
-              <Link
-                key={s}
-                className={`mx-2 ${sort == s && 'font-bold'}`}
-                href={getFilterUrl({ s })}
+
+      <div className='grid gap-10 md:grid-cols-[220px_1fr] lg:gap-14'>
+        <aside className='flex flex-col gap-8' aria-label='Filters'>
+          <FilterGroup title='Department'>
+            <FilterLink href={getFilterUrl({ c: 'all' })} active={!hasCategory}>
+              Any
+            </FilterLink>
+            {categories.map((x) => (
+              <FilterLink
+                key={x.category}
+                href={getFilterUrl({ c: x.category })}
+                active={category === x.category}
               >
-                {s}
-              </Link>
+                {x.category}
+              </FilterLink>
             ))}
+          </FilterGroup>
+          <FilterGroup title='Price'>
+            <FilterLink href={getFilterUrl({ p: 'all' })} active={price === 'all'}>
+              Any
+            </FilterLink>
+            {prices.map((p) => (
+              <FilterLink
+                key={p.value}
+                href={getFilterUrl({ p: p.value })}
+                active={price === p.value}
+              >
+                {p.name}
+              </FilterLink>
+            ))}
+          </FilterGroup>
+          <FilterGroup title='Customer ratings'>
+            <FilterLink href={getFilterUrl({ r: 'all' })} active={rating === 'all'}>
+              Any
+            </FilterLink>
+            {ratings.map((r) => (
+              <FilterLink
+                key={r}
+                href={getFilterUrl({ r: `${r}` })}
+                active={rating === r.toString()}
+              >
+                {`${r} stars & up`}
+              </FilterLink>
+            ))}
+          </FilterGroup>
+        </aside>
+
+        <div className='flex flex-col gap-8'>
+          <div className='flex flex-col justify-between gap-4 md:flex-row md:items-center'>
+            <div className='flex flex-wrap items-center gap-2 text-sm'>
+              {hasQuery && <Chip>Query: {q}</Chip>}
+              {hasCategory && <Chip>{category}</Chip>}
+              {price !== 'all' && <Chip>Price: ${price}</Chip>}
+              {rating !== 'all' && <Chip>{rating} stars & up</Chip>}
+              {isFiltered && (
+                <Button variant='link' asChild>
+                  <Link href='/search'>Clear filters</Link>
+                </Button>
+              )}
+            </div>
+            <div className='flex flex-wrap items-center gap-1 text-sm'>
+              <span className='mr-2 text-muted-foreground'>Sort by</span>
+              {sortOrders.map((s) => (
+                <Link
+                  key={s}
+                  href={getFilterUrl({ s })}
+                  aria-current={sort == s ? 'true' : undefined}
+                  className={cn(
+                    'rounded-full px-3 py-1.5 capitalize transition-colors duration-200',
+                    sort == s
+                      ? 'bg-primary text-primary-foreground'
+                      : 'hover:bg-accent'
+                  )}
+                >
+                  {s}
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
-          {products.data.length === 0 && <div>No products found</div>}
-          {products.data.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+          {products.data.length === 0 ? (
+            <div className='rounded-lg border border-dashed border-border p-12 text-center text-muted-foreground'>
+              No products found.{' '}
+              <Link href='/search' className='link-draw text-foreground'>
+                See everything
+              </Link>
+            </div>
+          ) : (
+            <div className='grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3'>
+              {products.data.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
+          {products.totalPages > 1 && (
+            <Pagination page={page} totalPages={products.totalPages} />
+          )}
         </div>
       </div>
     </div>
   );
 };
+
+const FilterGroup = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) => (
+  <div className='flex flex-col gap-3'>
+    <h2 className='font-sans text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground'>
+      {title}
+    </h2>
+    <ul className='flex flex-wrap gap-1.5 md:flex-col md:items-start md:gap-0.5'>
+      {children}
+    </ul>
+  </div>
+);
+
+const FilterLink = ({
+  href,
+  active,
+  children,
+}: {
+  href: string;
+  active: boolean;
+  children: React.ReactNode;
+}) => (
+  <li>
+    <Link
+      href={href}
+      aria-current={active ? 'true' : undefined}
+      className={cn(
+        'inline-block rounded-full px-3 py-1.5 text-sm transition-[background-color,color,padding] duration-200',
+        active
+          ? 'bg-primary text-primary-foreground'
+          : 'hover:bg-accent md:hover:pl-4'
+      )}
+    >
+      {children}
+    </Link>
+  </li>
+);
+
+const Chip = ({ children }: { children: React.ReactNode }) => (
+  <span className='rounded-full bg-secondary px-3 py-1.5'>{children}</span>
+);
 
 export default SearchPage;

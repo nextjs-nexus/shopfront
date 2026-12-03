@@ -7,9 +7,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className='flex h-screen flex-col'>
+    <div className='flex min-h-screen flex-col'>
       <Header />
-      <main className='flex-1 wrapper'>{children}</main>
+      <main id='main' className='wrapper flex-1 py-10 md:py-14'>
+        {children}
+      </main>
       <Footer />
     </div>
   );

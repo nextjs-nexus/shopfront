@@ -1,4 +1,3 @@
-import ModeToggle from './mode-toggle';
 import { EllipsisVertical } from 'lucide-react';
 import {
   Sheet,
@@ -20,16 +19,15 @@ const Menu = async () => {
     : 0;
 
   return (
-    <div className='flex justify-end gap-3'>
-      <nav className='hidden md:flex w-full max-w-xs gap-1'>
-        <ModeToggle />
+    <div className='flex items-center justify-end gap-3'>
+      <nav className='hidden md:flex items-center gap-1'>
         <CartButton itemCount={itemCount} />
         <UserButton />
       </nav>
       <nav className='md:hidden'>
         <Sheet>
           <SheetTrigger
-            className='relative align-middle'
+            className='relative flex h-10 w-10 items-center justify-center rounded-full align-middle transition-colors hover:bg-accent'
             aria-label={
               itemCount > 0
                 ? `Open menu, ${itemCount} items in cart`
@@ -38,14 +36,13 @@ const Menu = async () => {
           >
             <EllipsisVertical />
             {itemCount > 0 && (
-              <span className='absolute -top-2 -right-2 inline-flex min-w-4 h-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground'>
+              <span className='absolute -top-0.5 -right-0.5 inline-flex min-w-4 h-4 items-center justify-center rounded-full bg-caramel px-1 text-[10px] font-bold leading-none text-bean'>
                 {itemCount > 99 ? '99+' : itemCount}
               </span>
             )}
           </SheetTrigger>
-          <SheetContent className='flex flex-col items-start'>
-            <SheetTitle>Menu</SheetTitle>
-            <ModeToggle />
+          <SheetContent className='flex flex-col items-start gap-4 bg-background'>
+            <SheetTitle className='font-heading text-3xl font-medium'>Menu</SheetTitle>
             <CartButton itemCount={itemCount} />
             <UserButton />
             <SheetDescription></SheetDescription>

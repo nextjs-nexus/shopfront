@@ -1,42 +1,46 @@
-import { DollarSign, Headset, ShoppingBag, WalletCards } from 'lucide-react';
-import { Card, CardContent } from './ui/card';
+import { Coffee, Headset, Truck, WalletCards } from 'lucide-react';
+
+const PROMISES = [
+  {
+    icon: Truck,
+    title: 'Free shipping',
+    text: 'On orders above $100',
+  },
+  {
+    icon: Coffee,
+    title: 'Money back guarantee',
+    text: 'Within 30 days of purchase',
+  },
+  {
+    icon: WalletCards,
+    title: 'Flexible payment',
+    text: 'Card, PayPal or cash on delivery',
+  },
+  {
+    icon: Headset,
+    title: 'Support every day',
+    text: 'A brewing question? Just ask',
+  },
+];
 
 const IconBoxes = () => {
   return (
-    <div>
-      <Card>
-        <CardContent className='grid md:grid-cols-4 gap-4 p-4'>
-          <div className='space-y-2'>
-            <ShoppingBag />
-            <div className='text-sm font-bold'>Free Shipping</div>
-            <div className='text-sm text-muted-foreground'>
-              Free shipping on orders above $100
-            </div>
+    <ul className='grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4'>
+      {PROMISES.map(({ icon: Icon, title, text }) => (
+        <li
+          key={title}
+          className='group flex items-start gap-4 bg-background p-6'
+        >
+          <span className='flex size-11 shrink-0 items-center justify-center rounded-full bg-milk text-espresso transition-transform duration-300 group-hover:-rotate-6'>
+            <Icon className='size-5' strokeWidth={1.6} />
+          </span>
+          <div className='flex flex-col gap-1'>
+            <h3 className='font-sans text-base font-medium tracking-normal'>{title}</h3>
+            <p className='text-sm text-muted-foreground'>{text}</p>
           </div>
-          <div className='space-y-2'>
-            <DollarSign />
-            <div className='text-sm font-bold'>Money Back Guarantee</div>
-            <div className='text-sm text-muted-foreground'>
-              Within 30 days of purchase
-            </div>
-          </div>
-          <div className='space-y-2'>
-            <WalletCards />
-            <div className='text-sm font-bold'>Flexible Payment</div>
-            <div className='text-sm text-muted-foreground'>
-              Pay with credit card, PayPal or COD
-            </div>
-          </div>
-          <div className='space-y-2'>
-            <Headset />
-            <div className='text-sm font-bold'>24/7 Support</div>
-            <div className='text-sm text-muted-foreground'>
-              Get support at any time
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+        </li>
+      ))}
+    </ul>
   );
 };
 

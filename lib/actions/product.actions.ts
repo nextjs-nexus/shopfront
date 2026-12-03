@@ -195,6 +195,23 @@ export async function getAllCategories() {
   return data;
 }
 
+// Get the best-rated product of each of the given categories, for the
+// home page shelves
+export async function getTopProductPerCategory(categories: string[]) {
+  const data = await prisma.product.findMany({
+    where: { category: { in: categories } },
+    orderBy: [{ rating: 'desc' }, { numReviews: 'desc' }],
+    distinct: ['category'],
+  });
+
+  // Keep the order the categories were asked for in
+  const sorted = categories.flatMap((category) =>
+    data.filter((product) => product.category === category)
+  );
+
+  return convertToPlainObject(sorted);
+}
+
 // Get featured products
 export async function getFeaturedProducts() {
   const data = await prisma.product.findMany({

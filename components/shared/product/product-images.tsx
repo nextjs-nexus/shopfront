@@ -21,25 +21,31 @@ const ProductImages = ({
 
   return (
     <div className='space-y-4'>
-      <Image
-        key={image.src}
-        src={image.src}
-        alt={alt}
-        width={1000}
-        height={1000}
-        preload={current === 0}
-        placeholder={image.blurDataURL ? 'blur' : 'empty'}
-        blurDataURL={image.blurDataURL}
-        className='min-h-[300px] object-cover object-center'
-      />
-      <div className='flex'>
+      <div className='overflow-hidden rounded-xl bg-milk'>
+        <Image
+          key={image.src}
+          src={image.src}
+          alt={alt}
+          width={1000}
+          height={1000}
+          preload={current === 0}
+          placeholder={image.blurDataURL ? 'blur' : 'empty'}
+          blurDataURL={image.blurDataURL}
+          sizes='(min-width: 1024px) 55vw, 100vw'
+          className='aspect-square min-h-[300px] w-full animate-in fade-in object-cover object-center duration-500'
+        />
+      </div>
+      <div className='flex flex-wrap gap-3'>
         {images.map((image, index) => (
-          <div
+          <button
+            type='button'
             key={image.src}
             onClick={() => setCurrent(index)}
+            aria-label={`Show photo ${index + 1}`}
+            aria-pressed={current === index}
             className={cn(
-              'border mr-2 cursor-pointer hover:border-orange-600',
-              current === index && 'border-orange-500'
+              'overflow-hidden rounded-lg bg-milk ring-2 ring-offset-2 ring-offset-background transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5',
+              current === index ? 'ring-cocoa' : 'ring-transparent hover:ring-latte'
             )}
           >
             <Image
@@ -49,8 +55,9 @@ const ProductImages = ({
               height={100}
               placeholder={image.blurDataURL ? 'blur' : 'empty'}
               blurDataURL={image.blurDataURL}
+              className='size-20 object-cover'
             />
-          </div>
+          </button>
         ))}
       </div>
     </div>

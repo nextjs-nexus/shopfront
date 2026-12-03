@@ -7,7 +7,6 @@ import {
   useElements,
   useStripe,
 } from '@stripe/react-stripe-js';
-import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
 import { SERVER_URL } from '@/lib/constants';
@@ -24,8 +23,6 @@ const StripePayment = ({
   const stripePromise = loadStripe(
     process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string
   );
-
-  const { theme, systemTheme } = useTheme();
 
   // Stripe Form Component
   const StripeForm = () => {
@@ -91,14 +88,16 @@ const StripePayment = ({
       options={{
         clientSecret,
         appearance: {
-          theme:
-            theme === 'dark'
-              ? 'night'
-              : theme === 'light'
-              ? 'stripe'
-              : systemTheme === 'light'
-              ? 'stripe'
-              : 'night',
+          // Stripe's light theme in the store's coffee colours
+          theme: 'stripe',
+          variables: {
+            colorPrimary: '#2a1a12',
+            colorBackground: '#f4eadb',
+            colorText: '#2a1a12',
+            colorTextSecondary: '#6b4f3c',
+            colorDanger: '#a3382a',
+            borderRadius: '12px',
+          },
         },
       }}
       stripe={stripePromise}

@@ -17,7 +17,7 @@ const UserButton = async () => {
   if (!session) {
   
     return (
-      <Button asChild>
+      <Button asChild variant='outline'>
         <Link href='/sign-in'>
           <UserIcon /> Sign In
         </Link>
@@ -34,7 +34,8 @@ const UserButton = async () => {
           <div className='flex items-center'>
             <Button
               variant='ghost'
-              className='relativee w-8 h-8 rounded-full ml-2 flex items-center justify-center bg-gray-200'
+              aria-label='Account menu'
+              className='ml-2 flex h-10 w-10 items-center justify-center rounded-full bg-latte font-heading font-medium text-lg text-bean hover:bg-caramel hover:text-bean'
             >
               {firstInitial}
             </Button>

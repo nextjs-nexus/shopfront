@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const CartButton = ({ itemCount }: { itemCount: number }) => {
@@ -9,9 +9,13 @@ const CartButton = ({ itemCount }: { itemCount: number }) => {
         href='/cart'
         aria-label={itemCount > 0 ? `Cart, ${itemCount} items` : 'Cart, empty'}
       >
-        <ShoppingCart /> Cart
+        <ShoppingBag /> Cart
         {itemCount > 0 && (
-          <span className='ml-1 inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground'>
+          // Keyed on the count so the badge pops each time it changes
+          <span
+            key={itemCount}
+            className='ml-0.5 inline-flex h-5 min-w-5 animate-pop items-center justify-center rounded-full bg-caramel px-1.5 text-xs font-bold text-bean'
+          >
             {itemCount > 99 ? '99+' : itemCount}
           </span>
         )}

@@ -56,7 +56,7 @@ const ReviewList = ({
         <div>
           Please
           <Link
-            className='text-blue-700 px-2'
+            className='mx-1.5 font-medium link-draw'
             href={`/sign-in?callbackUrl=/product/${productSlug}`}
           >
             sign in

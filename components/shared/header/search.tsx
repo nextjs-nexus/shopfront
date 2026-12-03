@@ -1,45 +1,29 @@
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { getAllCategories } from '@/lib/actions/product.actions';
 import { SearchIcon } from 'lucide-react';
 
-const Search = async () => {
-  const categories = await getAllCategories();
-
+// Compact search for the header. Category, price and rating filters live on
+// the search page itself, so only the text query is asked for here.
+const Search = () => {
   return (
-    <form action='/search' method='GET'>
-      <div className='flex w-full max-w-sm items-center space-x-2'>
-        <Select name='category'>
-          <SelectTrigger className='w-[180px]'>
-            <SelectValue placeholder='All' />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem key='All' value='all'>
-              All
-            </SelectItem>
-            {categories.map((x) => (
-              <SelectItem key={x.category} value={x.category}>
-                {x.category}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+    <form action='/search' method='GET' role='search'>
+      <label htmlFor='header-search' className='sr-only'>
+        Search coffee and gear
+      </label>
+      <div className='group relative'>
         <Input
+          id='header-search'
           name='q'
-          type='text'
-          placeholder='Search...'
-          className='md:w-[100px] lg:w-[300px]'
+          type='search'
+          placeholder='Search coffee and gear'
+          className='h-10 w-56 rounded-full border-input bg-secondary/60 pl-4 pr-11 transition-[width,background-color] duration-300 placeholder:text-muted-foreground focus:w-72 focus:bg-secondary lg:w-64'
         />
-        <Button>
-          <SearchIcon />
-        </Button>
+        <button
+          type='submit'
+          aria-label='Search'
+          className='absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-full text-foreground transition-[transform,background-color] duration-200 hover:bg-accent active:scale-90'
+        >
+          <SearchIcon className='size-4' />
+        </button>
       </div>
     </form>
   );

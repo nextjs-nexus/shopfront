@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Button } from './ui/button';
 import CountdownTimer from './countdown-timer';
 import { formatCurrency } from '@/lib/utils';
+import { blurProps } from '@/lib/image-placeholders';
 
 type DealProduct = {
   name: string;
@@ -11,6 +12,9 @@ type DealProduct = {
   compareAtPrice: string | null;
 };
 
+const PROMO_IMAGE = '/images/promo.jpg';
+
+// A latte-coloured band between the espresso and foam sections
 const DealCountdown = ({ product }: { product: DealProduct }) => {
   const price = Number(product.price);
   const fullPrice = product.compareAtPrice
@@ -23,62 +27,58 @@ const DealCountdown = ({ product }: { product: DealProduct }) => {
   const href = `/product/${product.slug}`;
 
   return (
-    <section className='my-20 grid grid-cols-1 items-center gap-10 md:grid-cols-2'>
-      <div className='flex flex-col gap-5'>
-        <div className='flex flex-col gap-2'>
-          <p className='text-sm font-medium uppercase tracking-wider text-muted-foreground'>
-            Deal of the Month
+    <section className='bg-latte text-espresso'>
+      <div className='mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 md:px-10 md:py-28 lg:grid-cols-2 lg:gap-20'>
+        <div className='flex flex-col gap-6'>
+          <p className='text-sm uppercase tracking-[0.18em] text-roast'>
+            Deal of the month{percentOff ? ` · ${percentOff}% off` : ''}
           </p>
-          <h3 className='text-3xl font-bold'>
-            <Link href={href} className='hover:underline'>
+          <h2 className='text-[clamp(2.75rem,5vw,4.25rem)] leading-[0.98]'>
+            <Link href={href} className='link-draw'>
               {product.name}
             </Link>
-          </h3>
-        </div>
+          </h2>
+          <p className='max-w-lg text-lg leading-relaxed text-roast'>
+            Café-grade grinding for your counter. 64 mm flat steel burrs give
+            an even grind from espresso to filter, stepless adjustment lets
+            you dial in every bean, and single dosing leaves next to nothing
+            behind.
+          </p>
 
-        <p className='flex items-baseline gap-3'>
-          <span className='text-2xl font-bold'>
-            {formatCurrency(product.price)}
-          </span>
-          {fullPrice && percentOff && (
-            <>
-              <s className='text-muted-foreground'>
+          <p className='flex items-baseline gap-3'>
+            <span className='text-3xl font-medium'>
+              {formatCurrency(product.price)}
+            </span>
+            {fullPrice && percentOff && (
+              <s className='text-lg text-roast/80'>
                 {formatCurrency(fullPrice)}
               </s>
-              <span className='rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground'>
-                Save {percentOff}%
-              </span>
-            </>
-          )}
-        </p>
+            )}
+          </p>
 
-        <p className='text-muted-foreground'>
-          Café-grade grinding for your counter. 64 mm flat steel burrs give an
-          even grind from espresso to filter, stepless adjustment lets you
-          dial in every bean, and single dosing leaves next to nothing behind.
-          {percentOff
-            ? ` ${percentOff}% off until the end of the month.`
-            : ' Featured until the end of the month.'}
-        </p>
+          <CountdownTimer />
 
-        <CountdownTimer />
-
-        <div>
-          <Button asChild size='lg'>
-            <Link href={href}>Shop the E64</Link>
-          </Button>
+          <div>
+            <Button asChild size='lg'>
+              <Link href={href}>Shop the E64</Link>
+            </Button>
+          </div>
         </div>
-      </div>
 
-      <div className='flex justify-center'>
-        <Link href={href}>
+        <Link
+          href={href}
+          tabIndex={-1}
+          aria-hidden='true'
+          className='card-lift block overflow-hidden rounded-lg'
+        >
           <Image
-            src='/images/promo.jpg'
-            alt='E64 Flat Burr Grinder on a kitchen counter with a glass of espresso'
-            width={600}
-            height={400}
-            sizes='(min-width: 768px) 50vw, 100vw'
-            className='h-auto w-full rounded-lg'
+            src={PROMO_IMAGE}
+            alt=''
+            width={1200}
+            height={800}
+            sizes='(min-width: 1024px) 50vw, 100vw'
+            className='card-zoom h-auto w-full'
+            {...blurProps(PROMO_IMAGE)}
           />
         </Link>
       </div>
