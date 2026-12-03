@@ -1,6 +1,5 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Input } from '../ui/input';
 
@@ -13,20 +12,17 @@ const AdminSearch = () => {
       : '/admin/products';
 
   const searchParams = useSearchParams();
-  const [queryValue, setQueryValue] = useState(searchParams.get('query') || '');
-
-  useEffect(() => {
-    setQueryValue(searchParams.get('query') || '');
-  }, [searchParams]);
+  const query = searchParams.get('query') || '';
 
   return (
     <form action={formActionUrl} method='GET'>
+      {/* Keyed on the URL query so the box resets when the query changes */}
       <Input
+        key={query}
         type='search'
         placeholder='Search...'
         name='query'
-        value={queryValue}
-        onChange={(e) => setQueryValue(e.target.value)}
+        defaultValue={query}
         className='rounded-full bg-secondary/60 md:w-[140px] lg:w-[260px]'
       />
       <button className='sr-only' type='submit'>
