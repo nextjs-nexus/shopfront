@@ -60,9 +60,14 @@ const SignUpForm = () => {
             name='password'
             type='password'
             required
-            autoComplete='password'
+            autoComplete='new-password'
+            aria-describedby='password-rules'
             defaultValue={signUpDefaultValues.password}
           />
+          <p id='password-rules' className='mt-1.5 text-xs text-muted-foreground'>
+            At least 10 characters, with upper and lower case letters, a
+            number and a special character.
+          </p>
         </div>
         <div>
           <Label htmlFor='confirmPassword'>Confirm Password</Label>

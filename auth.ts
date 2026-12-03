@@ -4,7 +4,7 @@ import { authConfig } from './auth.config';
 import { PrismaAdapter } from '@auth/prisma-adapter';
 import { prisma } from '@/db/prisma';
 import { cookies } from 'next/headers';
-import { compare } from './lib/encrypt';
+import { compare, hash, isLegacyHash } from './lib/encrypt';
 import CredentialsProvider from 'next-auth/providers/credentials';
 
 export const config = {
@@ -39,6 +39,14 @@ export const config = {
 
           // If password is correct, return user
           if (isMatch) {
+            // Upgrade an old-style hash to bcrypt now that we know the password
+            if (isLegacyHash(user.password)) {
+              await prisma.user.update({
+                where: { id: user.id },
+                data: { password: await hash(credentials.password as string) },
+              });
+            }
+
             return {
               id: user.id,
               name: user.name,

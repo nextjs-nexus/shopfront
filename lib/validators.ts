@@ -34,15 +34,35 @@ export const signInFormSchema = z.object({
   password: z.string().min(6, 'Password must be at least 6 characters'),
 });
 
+// Rules for new passwords. The upper limit keeps passwords inside the
+// 72 bytes bcrypt reads, even when every character takes several bytes.
+const newPasswordSchema = z
+  .string()
+  .min(10, 'Password must be at least 10 characters')
+  .max(64, 'Password must be at most 64 characters')
+  .refine((value) => new TextEncoder().encode(value).length <= 72, {
+    message: 'Password is too long',
+  })
+  .refine((value) => /[a-z]/.test(value), {
+    message: 'Password must contain a lowercase letter',
+  })
+  .refine((value) => /[A-Z]/.test(value), {
+    message: 'Password must contain an uppercase letter',
+  })
+  .refine((value) => /[0-9]/.test(value), {
+    message: 'Password must contain a number',
+  })
+  .refine((value) => /[^A-Za-z0-9\s]/.test(value), {
+    message: 'Password must contain a special character',
+  });
+
 // Schema for signing up a user
 export const signUpFormSchema = z
   .object({
     name: z.string().min(3, 'Name must be at least 3 characters'),
     email: z.string().email('Invalid email address'),
-    password: z.string().min(6, 'Password must be at least 6 characters'),
-    confirmPassword: z
-      .string()
-      .min(6, 'Confirm password must be at least 6 characters'),
+    password: newPasswordSchema,
+    confirmPassword: z.string().min(1, 'Please confirm your password'),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",

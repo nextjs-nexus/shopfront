@@ -1,51 +1,65 @@
-const encoder = new TextEncoder();
-const key = new TextEncoder().encode(process.env.ENCRYPTION_KEY); // Retrieve key from env var
+import {
+  compare as bcryptCompare,
+  hash as bcryptHash,
+} from 'bcrypt-ts-edge';
 
-// Hash function with key-based encryption
+// Passwords are hashed with bcrypt: a random salt per password and a
+// deliberately slow work factor make stolen hashes expensive to crack.
+const BCRYPT_COST = 12;
+
+// Hash a password for storage
 export const hash = async (plainPassword: string): Promise<string> => {
-  const passwordData = encoder.encode(plainPassword);
+  return bcryptHash(plainPassword, BCRYPT_COST);
+};
 
+// Older accounts were stored as a keyed HMAC-SHA-256 (hex, no salt). They
+// still sign in, and auth.ts re-hashes them with bcrypt on success.
+export const isLegacyHash = (storedHash: string): boolean => {
+  return !storedHash.startsWith('$2');
+};
+
+const legacyHash = async (plainPassword: string): Promise<string> => {
+  const encoder = new TextEncoder();
   const cryptoKey = await crypto.subtle.importKey(
     'raw',
-    key,
+    encoder.encode(process.env.ENCRYPTION_KEY),
     { name: 'HMAC', hash: { name: 'SHA-256' } },
     false,
-    ['sign', 'verify']
+    ['sign']
   );
 
-  const hashBuffer = await crypto.subtle.sign('HMAC', cryptoKey, passwordData);
+  const hashBuffer = await crypto.subtle.sign(
+    'HMAC',
+    cryptoKey,
+    encoder.encode(plainPassword)
+  );
+
   return Array.from(new Uint8Array(hashBuffer))
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');
 };
 
-// Compare function using key from env var
+// Compare two strings in constant time, so the comparison does not leak
+// how many leading characters matched
+const safeEqual = (a: string, b: string): boolean => {
+  if (a.length !== b.length) return false;
+
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+
+  return diff === 0;
+};
+
+// Check a password against a stored bcrypt or legacy hash
 export const compare = async (
   plainPassword: string,
-  encryptedPassword: string
+  storedHash: string
 ): Promise<boolean> => {
-  const hashedPassword = await hash(plainPassword);
-  return hashedPassword === encryptedPassword;
+  if (isLegacyHash(storedHash)) {
+    return safeEqual(await legacyHash(plainPassword), storedHash);
+  }
+
+  return bcryptCompare(plainPassword, storedHash);
 };
-// // Use Web Crypto API compatible with Edge Functions
-
-// const encoder = new TextEncoder();
-// const salt = crypto.getRandomValues(new Uint8Array(16)).join('');
-
-// // Hash function
-// export const hash = async (plainPassword: string): Promise<string> => {
-//   const passwordData = encoder.encode(plainPassword + salt);
-//   const hashBuffer = await crypto.subtle.digest('SHA-256', passwordData);
-//   return Array.from(new Uint8Array(hashBuffer))
-//     .map((b) => b.toString(16).padStart(2, '0'))
-//     .join('');
-// };
-
-// // Compare function
-// export const compare = async (
-//   plainPassword: string,
-//   encryptedPassword: string
-// ): Promise<boolean> => {
-//   const hashedPassword = await hash(plainPassword);
-//   return hashedPassword === encryptedPassword;
-// };
