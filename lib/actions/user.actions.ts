@@ -18,7 +18,12 @@ import { PAGE_SIZE } from '../constants';
 import { revalidatePath } from 'next/cache';
 import { Prisma } from '@/lib/generated/prisma/client';
 import { getMyCart } from './cart.actions';
-import { assertAdmin, assertAdminCanWrite } from '@/lib/auth-guard';
+import {
+  assertAdmin,
+  assertAdminCanWrite,
+  isReadOnlyAdmin,
+} from '@/lib/auth-guard';
+import { isSampleAccount, maskAddress, maskPerson } from '@/lib/privacy';
 
 // Sign in the user with credentials
 export async function signInWithCredentials(
@@ -98,12 +103,34 @@ export async function signUpUser(prevState: unknown, formData: FormData) {
   }
 }
 
-// Get user by the ID
+// Get user by the ID: only for that user or an admin, and never with the
+// password hash. The read-only demo admin sees real customers masked.
 export async function getUserById(userId: string) {
+  const session = await auth();
+  const isSelf = !!session?.user?.id && session.user.id === userId;
+  const isAdmin = session?.user?.role === 'admin';
+
+  if (!isSelf && !isAdmin) throw new Error('Unauthorized');
+
   const user = await prisma.user.findFirst({
     where: { id: userId },
+    omit: { password: true },
   });
   if (!user) throw new Error('User not found');
+
+  if (
+    !isSelf &&
+    isReadOnlyAdmin(session?.user?.email) &&
+    !isSampleAccount(user.email)
+  ) {
+    return {
+      ...maskPerson(user),
+      address: user.address
+        ? maskAddress(user.address as ShippingAddress)
+        : null,
+    };
+  }
+
   return user;
 }
 
@@ -203,8 +230,12 @@ export async function getAllUsers({
   page: number;
   query: string;
 }) {
-  await assertAdmin();
+  const session = await assertAdmin();
 
+  const readOnly = isReadOnlyAdmin(session.user?.email);
+
+  // Name search; the read-only demo admin can only find sample accounts, so
+  // a search cannot reveal whether a real person shops here
   const queryFilter: Prisma.UserWhereInput =
     query && query !== 'all'
       ? {
@@ -212,6 +243,9 @@ export async function getAllUsers({
             contains: query,
             mode: 'insensitive',
           } as Prisma.StringFilter,
+          ...(readOnly && {
+            email: { endsWith: '@example.com', mode: 'insensitive' },
+          }),
         }
       : {};
 
@@ -222,12 +256,13 @@ export async function getAllUsers({
     orderBy: { createdAt: 'desc' },
     take: limit,
     skip: (page - 1) * limit,
+    omit: { password: true },
   });
 
   const dataCount = await prisma.user.count();
 
   return {
-    data,
+    data: readOnly ? data.map(maskPerson) : data,
     totalPages: Math.ceil(dataCount / limit),
   };
 }

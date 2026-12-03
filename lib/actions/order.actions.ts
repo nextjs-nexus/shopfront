@@ -7,12 +7,23 @@ import { getMyCart } from './cart.actions';
 import { getUserById } from './user.actions';
 import { insertOrderSchema } from '../validators';
 import { prisma } from '@/db/prisma';
-import { CartItem, PaymentResult } from '@/types';
+import { CartItem, PaymentResult, ShippingAddress } from '@/types';
 import { paypal } from '../paypal';
 import { revalidatePath } from 'next/cache';
 import { PAGE_SIZE } from '../constants';
 import { Prisma } from '@/lib/generated/prisma/client';
-import { assertAdmin, assertAdminCanWrite } from '@/lib/auth-guard';
+import {
+  assertAdmin,
+  assertAdminCanWrite,
+  isReadOnlyAdmin,
+} from '@/lib/auth-guard';
+import {
+  isSampleAccount,
+  maskAddress,
+  maskEmail,
+  maskNameOf,
+  maskPerson,
+} from '@/lib/privacy';
 import { updateOrderToPaid } from '@/lib/order-payment';
 
 // Create order and create the order items
@@ -105,7 +116,12 @@ export async function createOrder() {
 }
 
 // Get order by id
+// Only the order's owner and admins get it; anyone else gets null. The
+// read-only demo admin sees real customers masked.
 export async function getOrderById(orderId: string) {
+  const session = await auth();
+  if (!session?.user?.id) return null;
+
   const data = await prisma.order.findFirst({
     where: {
       id: orderId,
@@ -115,6 +131,31 @@ export async function getOrderById(orderId: string) {
       user: { select: { name: true, email: true } },
     },
   });
+  if (!data) return null;
+
+  const isOwner = data.userId === session.user.id;
+  const isAdmin = session.user.role === 'admin';
+  if (!isOwner && !isAdmin) return null;
+
+  if (
+    !isOwner &&
+    isReadOnlyAdmin(session.user.email) &&
+    !isSampleAccount(data.user.email)
+  ) {
+    const paymentResult = data.paymentResult as PaymentResult | null;
+
+    return convertToPlainObject({
+      ...data,
+      user: maskPerson(data.user),
+      shippingAddress: maskAddress(data.shippingAddress as ShippingAddress),
+      paymentResult: paymentResult
+        ? {
+            ...paymentResult,
+            email_address: maskEmail(paymentResult.email_address),
+          }
+        : null,
+    });
+  }
 
   return convertToPlainObject(data);
 }
@@ -242,7 +283,8 @@ type SalesDataType = {
 
 // Get sales data and order summary
 export async function getOrderSummary() {
-  await assertAdmin();
+  const session = await assertAdmin();
+  const readOnly = isReadOnlyAdmin(session.user?.email);
 
   // Get counts for each resource
   const ordersCount = await prisma.order.count();
@@ -268,17 +310,27 @@ export async function getOrderSummary() {
   const latestSales = await prisma.order.findMany({
     orderBy: { createdAt: 'desc' },
     include: {
-      user: { select: { name: true } },
+      user: { select: { name: true, email: true } },
     },
     take: 6,
   });
+
+  // The read-only demo admin sees real customers' names masked
+  const latestSalesForViewer = readOnly
+    ? latestSales.map((order) => ({
+        ...order,
+        user: order.user
+          ? { ...order.user, name: maskNameOf(order.user.name, order.user.email) }
+          : order.user,
+      }))
+    : latestSales;
 
   return {
     ordersCount,
     productsCount,
     usersCount,
     totalSales,
-    latestSales,
+    latestSales: latestSalesForViewer,
     salesData,
   };
 }
@@ -293,8 +345,12 @@ export async function getAllOrders({
   page: number;
   query: string;
 }) {
-  await assertAdmin();
+  const session = await assertAdmin();
 
+  const readOnly = isReadOnlyAdmin(session.user?.email);
+
+  // Customer name search; the read-only demo admin can only find orders of
+  // sample accounts, so a search cannot reveal whether a real person ordered
   const queryFilter: Prisma.OrderWhereInput =
     query && query !== 'all'
       ? {
@@ -303,6 +359,9 @@ export async function getAllOrders({
               contains: query,
               mode: 'insensitive',
             } as Prisma.StringFilter,
+            ...(readOnly && {
+              email: { endsWith: '@example.com', mode: 'insensitive' },
+            }),
           },
         }
       : {};
@@ -314,13 +373,21 @@ export async function getAllOrders({
     orderBy: { createdAt: 'desc' },
     take: limit,
     skip: (page - 1) * limit,
-    include: { user: { select: { name: true } } },
+    include: { user: { select: { name: true, email: true } } },
   });
 
   const dataCount = await prisma.order.count();
 
+  // The read-only demo admin sees real customers' names masked
+  const dataForViewer = readOnly
+    ? data.map((order) => ({
+        ...order,
+        user: { ...order.user, name: maskNameOf(order.user.name, order.user.email) },
+      }))
+    : data;
+
   return {
-    data,
+    data: dataForViewer,
     totalPages: Math.ceil(dataCount / limit),
   };
 }

@@ -80,7 +80,8 @@ const SignInPage = async (props: {
               {DEMO_ADMIN.email} · {DEMO_ADMIN.password}
               <br />
               See the dashboard, orders, products and users. Adding, editing
-              and deleting are turned off for this account.
+              and deleting are turned off, and real customers&apos; details are
+              hidden.
             </dd>
           </div>
         </dl>
