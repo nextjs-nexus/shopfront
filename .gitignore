@@ -52,3 +52,7 @@ next-env.d.ts
 
 # AI product photos waiting for review (scripts/generate-ai-photos.ts)
 /.ai-photos/
+
+# editor swap files (they can hold copies of secrets such as .env)
+*.swp
+*.swo

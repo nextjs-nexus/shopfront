@@ -23,9 +23,9 @@ const PlaceOrderButton = () => {
 const PlaceOrderForm = () => {
   const router = useRouter();
 
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-
+  // Submitted as a form action so useFormStatus sees the pending state
+  // and the button shows the spinner and stays disabled meanwhile
+  const handleSubmit = async () => {
     const res = await createOrder();
 
     if (res.redirectTo) {
@@ -34,7 +34,7 @@ const PlaceOrderForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className='w-full'>
+    <form action={handleSubmit} className='w-full'>
       <PlaceOrderButton />
     </form>
   );
