@@ -29,6 +29,67 @@ import {
 } from '@/lib/actions/order.actions';
 import StripePayment from './stripe-payment';
 
+// Shows the PayPal script status while the buttons load
+const PrintLoadingState = () => {
+  const [{ isPending, isRejected }] = usePayPalScriptReducer();
+  let status = '';
+
+  if (isPending) {
+    status = 'Loading PayPal...';
+  } else if (isRejected) {
+    status = 'Error Loading PayPal';
+  }
+  return status;
+};
+
+// Button to mark order as paid
+const MarkAsPaidButton = ({ orderId }: { orderId: string }) => {
+  const [isPending, startTransition] = useTransition();
+  const { toast } = useToast();
+
+  return (
+    <Button
+      type='button'
+      disabled={isPending}
+      onClick={() =>
+        startTransition(async () => {
+          const res = await updateOrderToPaidCOD(orderId);
+          toast({
+            variant: res.success ? 'default' : 'destructive',
+            description: res.message,
+          });
+        })
+      }
+    >
+      {isPending ? 'processing...' : 'Mark As Paid'}
+    </Button>
+  );
+};
+
+// Button to mark order as delivered
+const MarkAsDeliveredButton = ({ orderId }: { orderId: string }) => {
+  const [isPending, startTransition] = useTransition();
+  const { toast } = useToast();
+
+  return (
+    <Button
+      type='button'
+      disabled={isPending}
+      onClick={() =>
+        startTransition(async () => {
+          const res = await deliverOrder(orderId);
+          toast({
+            variant: res.success ? 'default' : 'destructive',
+            description: res.message,
+          });
+        })
+      }
+    >
+      {isPending ? 'processing...' : 'Mark As Delivered'}
+    </Button>
+  );
+};
+
 const OrderDetailsTable = ({
   order,
   paypalClientId,
@@ -57,18 +118,6 @@ const OrderDetailsTable = ({
 
   const { toast } = useToast();
 
-  const PrintLoadingState = () => {
-    const [{ isPending, isRejected }] = usePayPalScriptReducer();
-    let status = '';
-
-    if (isPending) {
-      status = 'Loading PayPal...';
-    } else if (isRejected) {
-      status = 'Error Loading PayPal';
-    }
-    return status;
-  };
-
   const handleCreatePayPalOrder = async () => {
     const res = await createPayPalOrder(order.id);
 
@@ -89,54 +138,6 @@ const OrderDetailsTable = ({
       variant: res.success ? 'default' : 'destructive',
       description: res.message,
     });
-  };
-
-  // Button to mark order as paid
-  const MarkAsPaidButton = () => {
-    const [isPending, startTransition] = useTransition();
-    const { toast } = useToast();
-
-    return (
-      <Button
-        type='button'
-        disabled={isPending}
-        onClick={() =>
-          startTransition(async () => {
-            const res = await updateOrderToPaidCOD(order.id);
-            toast({
-              variant: res.success ? 'default' : 'destructive',
-              description: res.message,
-            });
-          })
-        }
-      >
-        {isPending ? 'processing...' : 'Mark As Paid'}
-      </Button>
-    );
-  };
-
-  // Button to mark order as delivered
-  const MarkAsDeliveredButton = () => {
-    const [isPending, startTransition] = useTransition();
-    const { toast } = useToast();
-
-    return (
-      <Button
-        type='button'
-        disabled={isPending}
-        onClick={() =>
-          startTransition(async () => {
-            const res = await deliverOrder(order.id);
-            toast({
-              variant: res.success ? 'default' : 'destructive',
-              description: res.message,
-            });
-          })
-        }
-      >
-        {isPending ? 'processing...' : 'Mark As Delivered'}
-      </Button>
-    );
   };
 
   return (
@@ -259,9 +260,11 @@ const OrderDetailsTable = ({
 
               {/* Cash On Delivery */}
               {isAdmin && !isPaid && paymentMethod === 'CashOnDelivery' && (
-                <MarkAsPaidButton />
+                <MarkAsPaidButton orderId={order.id} />
               )}
-              {isAdmin && isPaid && !isDelivered && <MarkAsDeliveredButton />}
+              {isAdmin && isPaid && !isDelivered && (
+                <MarkAsDeliveredButton orderId={order.id} />
+              )}
             </CardContent>
           </Card>
         </div>
