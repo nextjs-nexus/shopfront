@@ -20,12 +20,12 @@ export const metadata: Metadata = {
   title: 'Admin Users',
 };
 
-const AdminUserPage = async (props: {
+export default async function AdminUserPage(props: {
   searchParams: Promise<{
     page: string;
     query: string;
   }>;
-}) => {
+}) {
   await requireAdmin();
 
   const { page = '1', query: searchText } = await props.searchParams;
@@ -87,6 +87,4 @@ const AdminUserPage = async (props: {
       </div>
     </div>
   );
-};
-
-export default AdminUserPage;
+}

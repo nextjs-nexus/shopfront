@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const CartButton = ({ itemCount }: { itemCount: number }) => {
+export default function CartButton({ itemCount }: { itemCount: number }) {
   return (
     <Button asChild variant='ghost'>
       <Link
@@ -22,6 +22,4 @@ const CartButton = ({ itemCount }: { itemCount: number }) => {
       </Link>
     </Button>
   );
-};
-
-export default CartButton;
+}

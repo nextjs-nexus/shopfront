@@ -19,7 +19,7 @@ const DEAL_PRODUCT_SLUG = 'e64-flat-burr-grinder';
 const COFFEE_CATEGORIES = ['Single Origin Coffee', 'Blends & Espresso'];
 const GEAR_CATEGORIES = ['Brewers', 'Grinders', 'Kettles & Scales', 'Accessories'];
 
-const Homepage = async () => {
+export default async function Homepage() {
   const [categories, latestProducts, featuredProducts, gearProducts, dealProduct] =
     await Promise.all([
       getAllCategories(),
@@ -77,6 +77,4 @@ const Homepage = async () => {
       </section>
     </>
   );
-};
-
-export default Homepage;
+}

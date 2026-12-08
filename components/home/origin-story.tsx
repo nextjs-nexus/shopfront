@@ -38,7 +38,7 @@ const CHAPTERS: Chapter[] = [
   },
 ];
 
-const OriginStory = () => {
+export default function OriginStory() {
   return (
     <section className='dark bg-espresso text-foreground'>
       <div className='mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32'>
@@ -72,6 +72,4 @@ const OriginStory = () => {
       </div>
     </section>
   );
-};
-
-export default OriginStory;
+}

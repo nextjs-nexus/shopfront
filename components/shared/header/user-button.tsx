@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { UserIcon } from 'lucide-react';
 
-const UserButton = async () => {
+export default async function UserButton() {
   const session = await auth();
 
   if (!session) {
@@ -86,6 +86,4 @@ const UserButton = async () => {
       </DropdownMenu>
     </div>
   );
-};
-
-export default UserButton;
+}

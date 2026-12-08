@@ -1,11 +1,11 @@
 'use client';
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from 'recharts';
 
-const Charts = ({
+export default function Charts({
   data: { salesData },
 }: {
   data: { salesData: { month: string; totalSales: number }[] };
-}) => {
+}) {
   return (
     <ResponsiveContainer width='100%' height={350}>
       <BarChart data={salesData}>
@@ -32,6 +32,4 @@ const Charts = ({
       </BarChart>
     </ResponsiveContainer>
   );
-};
-
-export default Charts;
+}

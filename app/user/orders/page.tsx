@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   title: 'My Orders',
 };
 
-const OrdersPage = async (props: {
+export default async function OrdersPage(props: {
   searchParams: Promise<{ page: string }>;
-}) => {
+}) {
   const { page } = await props.searchParams;
 
   const orders = await getMyOrders({
@@ -76,6 +76,4 @@ const OrdersPage = async (props: {
       </div>
     </div>
   );
-};
-
-export default OrdersPage;
+}

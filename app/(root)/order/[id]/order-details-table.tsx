@@ -90,7 +90,7 @@ const MarkAsDeliveredButton = ({ orderId }: { orderId: string }) => {
   );
 };
 
-const OrderDetailsTable = ({
+export default function OrderDetailsTable({
   order,
   paypalClientId,
   isAdmin,
@@ -100,7 +100,7 @@ const OrderDetailsTable = ({
   paypalClientId: string;
   isAdmin: boolean;
   stripeClientSecret: string | null;
-}) => {
+}) {
   const {
     id,
     shippingAddress,
@@ -271,6 +271,4 @@ const OrderDetailsTable = ({
       </div>
     </>
   );
-};
-
-export default OrderDetailsTable;
+}

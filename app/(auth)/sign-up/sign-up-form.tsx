@@ -20,7 +20,7 @@ const SignUpButton = () => {
   );
 };
 
-const SignUpForm = () => {
+export default function SignUpForm() {
   const [data, action] = useActionState(signUpUser, {
     success: false,
     message: '',
@@ -97,6 +97,4 @@ const SignUpForm = () => {
       </div>
     </form>
   );
-};
-
-export default SignUpForm;
+}

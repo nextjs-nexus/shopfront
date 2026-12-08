@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Select Payment Method',
 };
 
-const PaymentMethodPage = async () => {
+export default async function PaymentMethodPage() {
   const session = await auth();
   const userId = session?.user?.id;
 
@@ -22,6 +22,4 @@ const PaymentMethodPage = async () => {
       <PaymentMethodForm preferredPaymentMethod={user.paymentMethod} />
     </>
   );
-};
-
-export default PaymentMethodPage;
+}

@@ -14,13 +14,13 @@ import Pagination from '@/components/shared/pagination';
 import DeleteDialog from '@/components/shared/delete-dialog';
 import { requireAdmin } from '@/lib/auth-guard';
 
-const AdminProductsPage = async (props: {
+export default async function AdminProductsPage(props: {
   searchParams: Promise<{
     page: string;
     query: string;
     category: string;
   }>;
-}) => {
+}) {
   await requireAdmin();
 
   const searchParams = await props.searchParams;
@@ -94,6 +94,4 @@ const AdminProductsPage = async (props: {
       )}
     </div>
   );
-};
-
-export default AdminProductsPage;
+}

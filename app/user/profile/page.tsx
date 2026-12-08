@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Customer Profile',
 };
 
-const Profile = async () => {
+export default async function Profile() {
   const session = await auth();
 
   return (
@@ -18,6 +18,4 @@ const Profile = async () => {
       </div>
     </SessionProvider>
   );
-};
-
-export default Profile;
+}

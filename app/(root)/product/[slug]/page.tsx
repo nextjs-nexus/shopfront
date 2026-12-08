@@ -11,9 +11,9 @@ import { auth } from '@/auth';
 import Rating from '@/components/shared/product/rating';
 import { blurProps } from '@/lib/image-placeholders';
 
-const ProductDetailsPage = async (props: {
+export default async function ProductDetailsPage(props: {
   params: Promise<{ slug: string }>;
-}) => {
+}) {
   const { slug } = await props.params;
 
   const product = await getProductBySlug(slug);
@@ -142,6 +142,4 @@ const ProductDetailsPage = async (props: {
       </section>
     </>
   );
-};
-
-export default ProductDetailsPage;
+}

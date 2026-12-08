@@ -3,7 +3,7 @@ import { SearchIcon } from 'lucide-react';
 
 // Compact search for the header. Category, price and rating filters live on
 // the search page itself, so only the text query is asked for here.
-const Search = () => {
+export default function Search() {
   return (
     <form action='/search' method='GET' role='search'>
       <label htmlFor='header-search' className='sr-only'>
@@ -27,6 +27,4 @@ const Search = () => {
       </div>
     </form>
   );
-};
-
-export default Search;
+}

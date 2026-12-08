@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 // The logo breathes while a page loads; no GIF, so it matches both themes
-const LoadingPage = () => {
+export default function LoadingPage() {
   return (
     <div className='flex h-screen w-full flex-col items-center justify-center gap-5'>
       <Image
@@ -16,6 +16,4 @@ const LoadingPage = () => {
       </p>
     </div>
   );
-};
-
-export default LoadingPage;
+}

@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   title: 'Sign In',
 };
 
-const SignInPage = async (props: {
+export default async function SignInPage(props: {
   searchParams: Promise<{
     callbackUrl: string;
   }>;
-}) => {
+}) {
   const { callbackUrl } = await props.searchParams;
 
   const session = await auth();
@@ -88,6 +88,4 @@ const SignInPage = async (props: {
       </section>
     </div>
   );
-};
-
-export default SignInPage;
+}

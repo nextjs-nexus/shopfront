@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 // A section's h2 with an optional "see all" link on the same line
-const SectionHeading = ({
+export default function SectionHeading({
   children,
   href,
   linkLabel,
@@ -10,7 +10,7 @@ const SectionHeading = ({
   children: React.ReactNode;
   href?: string;
   linkLabel?: string;
-}) => {
+}) {
   return (
     <div className='mb-12 flex flex-wrap items-end justify-between gap-6'>
       <h2 className='text-[clamp(2.5rem,4.5vw,3.75rem)] leading-none'>
@@ -27,6 +27,4 @@ const SectionHeading = ({
       )}
     </div>
   );
-};
-
-export default SectionHeading;
+}

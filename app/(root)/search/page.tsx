@@ -71,7 +71,7 @@ export async function generateMetadata(props: {
   }
 }
 
-const SearchPage = async (props: {
+export default async function SearchPage(props: {
   searchParams: Promise<{
     q?: string;
     category?: string;
@@ -80,7 +80,7 @@ const SearchPage = async (props: {
     sort?: string;
     page?: string;
   }>;
-}) => {
+}) {
   const {
     q = 'all',
     category = 'all',
@@ -245,7 +245,7 @@ const SearchPage = async (props: {
       </div>
     </div>
   );
-};
+}
 
 const FilterGroup = ({
   title,
@@ -292,5 +292,3 @@ const FilterLink = ({
 const Chip = ({ children }: { children: React.ReactNode }) => (
   <span className='rounded-full bg-secondary px-3 py-1.5'>{children}</span>
 );
-
-export default SearchPage;

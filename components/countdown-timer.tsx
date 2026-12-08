@@ -32,7 +32,7 @@ function calculateTimeRemaining(): TimeLeft {
   };
 }
 
-const CountdownTimer = () => {
+export default function CountdownTimer() {
   const [time, setTime] = useState<TimeLeft>();
 
   useEffect(() => {
@@ -57,7 +57,7 @@ const CountdownTimer = () => {
       <StatBox label='Seconds' value={time?.seconds} />
     </ul>
   );
-};
+}
 
 // Shows "--" until the first tick, so the layout doesn't jump on load
 const StatBox = ({ label, value }: { label: string; value?: number }) => (
@@ -68,5 +68,3 @@ const StatBox = ({ label, value }: { label: string; value?: number }) => (
     <p className='text-xs uppercase tracking-[0.12em] text-roast'>{label}</p>
   </li>
 );
-
-export default CountdownTimer;

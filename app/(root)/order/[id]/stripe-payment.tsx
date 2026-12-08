@@ -81,7 +81,7 @@ const StripeForm = ({
   );
 };
 
-const StripePayment = ({
+export default function StripePayment({
   priceInCents,
   orderId,
   clientSecret,
@@ -89,7 +89,7 @@ const StripePayment = ({
   priceInCents: number;
   orderId: string;
   clientSecret: string;
-}) => {
+}) {
   return (
     <Elements
       options={{
@@ -112,6 +112,4 @@ const StripePayment = ({
       <StripeForm priceInCents={priceInCents} orderId={orderId} />
     </Elements>
   );
-};
-
-export default StripePayment;
+}

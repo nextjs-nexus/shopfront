@@ -11,7 +11,7 @@ import { getAllCategories } from '@/lib/actions/product.actions';
 import { ArrowRight, MenuIcon } from 'lucide-react';
 import Link from 'next/link';
 
-const CategoryDrawer = async () => {
+export default async function CategoryDrawer() {
   const categories = await getAllCategories();
 
   return (
@@ -56,6 +56,4 @@ const CategoryDrawer = async () => {
       </DrawerContent>
     </Drawer>
   );
-};
-
-export default CategoryDrawer;
+}

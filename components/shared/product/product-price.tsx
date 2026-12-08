@@ -1,12 +1,12 @@
 import { cn } from '@/lib/utils';
 
-const ProductPrice = ({
+export default function ProductPrice({
   value,
   className,
 }: {
   value: number;
   className?: string;
-}) => {
+}) {
   // Ensure two decimal places
   const stringValue = value.toFixed(2);
   // Get the int/float
@@ -19,6 +19,4 @@ const ProductPrice = ({
       <span className='text-xs align-super'>.{floatValue}</span>
     </p>
   );
-};
-
-export default ProductPrice;
+}

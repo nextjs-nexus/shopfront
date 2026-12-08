@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import beansImage from '@/assets/images/landing/beans-macro.webp';
 
-const NotFoundPage = () => {
+export default function NotFoundPage() {
   return (
     <div className='grid min-h-screen lg:grid-cols-2'>
       <div className='flex flex-col items-start justify-center gap-6 p-8 md:p-16'>
@@ -41,6 +41,4 @@ const NotFoundPage = () => {
       </div>
     </div>
   );
-};
-
-export default NotFoundPage;
+}

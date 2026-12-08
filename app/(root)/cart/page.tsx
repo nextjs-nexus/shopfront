@@ -5,7 +5,7 @@ export const metadata = {
   title: 'Shopping Cart',
 };
 
-const CartPage = async () => {
+export default async function CartPage() {
   const cart = await getMyCart();
 
   return (
@@ -13,6 +13,4 @@ const CartPage = async () => {
       <CartTable cart={cart} />
     </>
   );
-};
-
-export default CartPage;
+}

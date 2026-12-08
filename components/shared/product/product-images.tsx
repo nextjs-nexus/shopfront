@@ -9,13 +9,13 @@ export type GalleryImage = {
   blurDataURL?: string;
 };
 
-const ProductImages = ({
+export default function ProductImages({
   images,
   alt,
 }: {
   images: GalleryImage[];
   alt: string;
-}) => {
+}) {
   const [current, setCurrent] = useState(0);
   const image = images[current];
 
@@ -62,6 +62,4 @@ const ProductImages = ({
       </div>
     </div>
   );
-};
-
-export default ProductImages;
+}

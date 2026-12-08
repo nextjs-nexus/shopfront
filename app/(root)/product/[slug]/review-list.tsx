@@ -17,7 +17,7 @@ import { Calendar, User } from 'lucide-react';
 import { formatDateTime } from '@/lib/utils';
 import Rating from '@/components/shared/product/rating';
 
-const ReviewList = ({
+export default function ReviewList({
   userId,
   productId,
   productSlug,
@@ -25,7 +25,7 @@ const ReviewList = ({
   userId: string;
   productId: string;
   productSlug: string;
-}) => {
+}) {
   const [reviews, setReviews] = useState<Review[]>([]);
 
   useEffect(() => {
@@ -91,6 +91,4 @@ const ReviewList = ({
       </div>
     </div>
   );
-};
-
-export default ReviewList;
+}

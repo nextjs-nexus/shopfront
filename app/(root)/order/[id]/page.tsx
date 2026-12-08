@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   title: 'Order Details',
 };
 
-const OrderDetailsPage = async (props: {
+export default async function OrderDetailsPage(props: {
   params: Promise<{
     id: string;
   }>;
-}) => {
+}) {
   const { id } = await props.params;
 
   const order = await getOrderById(id);
@@ -53,6 +53,4 @@ const OrderDetailsPage = async (props: {
       isAdmin={session?.user?.role === 'admin' || false}
     />
   );
-};
-
-export default OrderDetailsPage;
+}

@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   title: 'Sign Up',
 };
 
-const SignUpPage = async (props: {
+export default async function SignUpPage(props: {
   searchParams: Promise<{
     callbackUrl: string;
   }>;
-}) => {
+}) {
   const { callbackUrl } = await props.searchParams;
 
   const session = await auth();
@@ -54,6 +54,4 @@ const SignUpPage = async (props: {
       </Card>
     </div>
   );
-};
-
-export default SignUpPage;
+}

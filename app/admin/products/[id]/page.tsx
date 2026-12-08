@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   title: 'Update Product',
 };
 
-const AdminProductUpdatePage = async (props: {
+export default async function AdminProductUpdatePage(props: {
   params: Promise<{
     id: string;
   }>;
-}) => {
+}) {
   await requireAdmin();
 
   const { id } = await props.params;
@@ -28,6 +28,4 @@ const AdminProductUpdatePage = async (props: {
       <ProductForm type='Update' product={product} productId={product.id} />
     </div>
   );
-};
-
-export default AdminProductUpdatePage;
+}

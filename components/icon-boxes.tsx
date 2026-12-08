@@ -23,7 +23,7 @@ const PROMISES = [
   },
 ];
 
-const IconBoxes = () => {
+export default function IconBoxes() {
   return (
     <ul className='grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4'>
       {PROMISES.map(({ icon: Icon, title, text }) => (
@@ -42,6 +42,4 @@ const IconBoxes = () => {
       ))}
     </ul>
   );
-};
-
-export default IconBoxes;
+}

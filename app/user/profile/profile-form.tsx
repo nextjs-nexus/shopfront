@@ -16,7 +16,7 @@ import { useSession } from 'next-auth/react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
-const ProfileForm = () => {
+export default function ProfileForm() {
   const { data: session, update } = useSession();
 
   const form = useForm<z.infer<typeof updateProfileSchema>>({
@@ -106,6 +106,4 @@ const ProfileForm = () => {
       </form>
     </Form>
   );
-};
-
-export default ProfileForm;
+}

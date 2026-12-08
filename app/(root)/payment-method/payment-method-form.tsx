@@ -20,11 +20,11 @@ import { ArrowRight, Loader } from 'lucide-react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { updateUserPaymentMethod } from '@/lib/actions/user.actions';
 
-const PaymentMethodForm = ({
+export default function PaymentMethodForm({
   preferredPaymentMethod,
 }: {
   preferredPaymentMethod: string | null;
-}) => {
+}) {
   const router = useRouter();
   const { toast } = useToast();
 
@@ -116,6 +116,4 @@ const PaymentMethodForm = ({
       </div>
     </>
   );
-};
-
-export default PaymentMethodForm;
+}

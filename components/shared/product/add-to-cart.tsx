@@ -8,7 +8,7 @@ import { ToastAction } from '@/components/ui/toast';
 import { addItemToCart, removeItemFromCart } from '@/lib/actions/cart.actions';
 import { useTransition } from 'react';
 
-const AddToCart = ({ cart, item }: { cart?: Cart; item: CartItem }) => {
+export default function AddToCart({ cart, item }: { cart?: Cart; item: CartItem }) {
   const router = useRouter();
   const { toast } = useToast();
 
@@ -102,6 +102,4 @@ const AddToCart = ({ cart, item }: { cart?: Cart; item: CartItem }) => {
       Add to cart
     </Button>
   );
-};
-
-export default AddToCart;
+}

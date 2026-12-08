@@ -9,7 +9,7 @@ type PaginationProps = {
   urlParamName?: string;
 };
 
-const Pagination = ({ page, totalPages, urlParamName }: PaginationProps) => {
+export default function Pagination({ page, totalPages, urlParamName }: PaginationProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -46,6 +46,4 @@ const Pagination = ({ page, totalPages, urlParamName }: PaginationProps) => {
       </Button>
     </div>
   );
-};
-
-export default Pagination;
+}

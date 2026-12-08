@@ -3,13 +3,13 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/images/landing/hero-pour.webp';
 
-const Hero = ({
+export default function Hero({
   coffeeCount,
   gearCount,
 }: {
   coffeeCount: number;
   gearCount: number;
-}) => {
+}) {
   return (
     <section className='dark relative flex min-h-[max(640px,100svh)] flex-col overflow-hidden bg-bean text-foreground'>
       <Image
@@ -49,6 +49,4 @@ const Hero = ({
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

@@ -15,7 +15,7 @@ type DealProduct = {
 const PROMO_IMAGE = '/images/promo.jpg';
 
 // A latte-coloured band between the espresso and foam sections
-const DealCountdown = ({ product }: { product: DealProduct }) => {
+export default function DealCountdown({ product }: { product: DealProduct }) {
   const price = Number(product.price);
   const fullPrice = product.compareAtPrice
     ? Number(product.compareAtPrice)
@@ -84,6 +84,4 @@ const DealCountdown = ({ product }: { product: DealProduct }) => {
       </div>
     </section>
   );
-};
-
-export default DealCountdown;
+}

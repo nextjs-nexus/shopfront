@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: 'Place Order',
 };
 
-const PlaceOrderPage = async () => {
+export default async function PlaceOrderPage() {
   const cart = await getMyCart();
   const session = await auth();
   const userId = session?.user?.id;
@@ -140,6 +140,4 @@ const PlaceOrderPage = async () => {
       </div>
     </>
   );
-};
-
-export default PlaceOrderPage;
+}

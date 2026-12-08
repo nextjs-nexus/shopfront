@@ -39,7 +39,7 @@ import {
   getReviewByProductId,
 } from '@/lib/actions/review.actions';
 
-const ReviewForm = ({
+export default function ReviewForm({
   userId,
   productId,
   onReviewSubmitted,
@@ -47,7 +47,7 @@ const ReviewForm = ({
   userId: string;
   productId: string;
   onReviewSubmitted: () => void;
-}) => {
+}) {
   const [open, setOpen] = useState(false);
 
   const { toast } = useToast();
@@ -185,6 +185,4 @@ const ReviewForm = ({
       </DialogContent>
     </Dialog>
   );
-};
-
-export default ReviewForm;
+}

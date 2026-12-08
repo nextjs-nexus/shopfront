@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Shipping Address',
 };
 
-const ShippingAddressPage = async () => {
+export default async function ShippingAddressPage() {
   const cart = await getMyCart();
 
   if (!cart || cart.items.length === 0) redirect('/cart');
@@ -30,6 +30,4 @@ const ShippingAddressPage = async () => {
       <ShippingAddressForm address={user.address as ShippingAddress} />
     </>
   );
-};
-
-export default ShippingAddressPage;
+}

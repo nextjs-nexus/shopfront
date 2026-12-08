@@ -28,7 +28,7 @@ function starKind(value: number, position: number): StarKind {
   return value >= position - 0.5 ? 'half' : 'empty';
 }
 
-const Rating = ({
+export default function Rating({
   value,
   caption,
   size = 'md',
@@ -36,7 +36,7 @@ const Rating = ({
   value: number;
   caption?: string;
   size?: 'sm' | 'md';
-}) => {
+}) {
   const starClass = cn(
     'h-auto fill-current text-caramel',
     size === 'sm' ? 'w-3.5' : 'w-5'
@@ -61,6 +61,4 @@ const Rating = ({
       {caption && <span className='text-sm'>{caption}</span>}
     </div>
   );
-};
-
-export default Rating;
+}

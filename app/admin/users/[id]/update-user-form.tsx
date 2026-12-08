@@ -26,11 +26,11 @@ import { useRouter } from 'next/navigation';
 import { ControllerRenderProps, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
-const UpdateUserForm = ({
+export default function UpdateUserForm({
   user,
 }: {
   user: z.infer<typeof updateUserSchema>;
-}) => {
+}) {
   const router = useRouter();
   const { toast } = useToast();
 
@@ -168,6 +168,4 @@ const UpdateUserForm = ({
       </form>
     </Form>
   );
-};
-
-export default UpdateUserForm;
+}

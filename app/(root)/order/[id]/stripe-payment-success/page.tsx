@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import Stripe from 'stripe';
 
-const SuccessPage = async (props: {
+export default async function SuccessPage(props: {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ payment_intent: string }>;
-}) => {
+}) {
   const { id } = await props.params;
   const { payment_intent: paymentIntentId } = await props.searchParams;
 
@@ -43,6 +43,4 @@ const SuccessPage = async (props: {
       </div>
     </div>
   );
-};
-
-export default SuccessPage;
+}

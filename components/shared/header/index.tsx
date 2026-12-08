@@ -16,7 +16,7 @@ const NAV_LINKS = [
 // The header always uses the dark (espresso) tokens, so its buttons, inputs
 // and badges read on it in both themes. On the home page it lies over the
 // hero photograph instead of on its own bar.
-const Header = ({ overlay = false }: { overlay?: boolean }) => {
+export default function Header({ overlay = false }: { overlay?: boolean }) {
   return (
     <header
       className={cn(
@@ -63,6 +63,4 @@ const Header = ({ overlay = false }: { overlay?: boolean }) => {
       </div>
     </header>
   );
-};
-
-export default Header;
+}

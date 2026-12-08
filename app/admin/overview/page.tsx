@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: 'Admin Dashboard',
 };
 
-const AdminOverviewPage = async () => {
+export default async function AdminOverviewPage() {
   await requireAdmin();
 
   const summary = await getOrderSummary();
@@ -126,6 +126,4 @@ const AdminOverviewPage = async () => {
       </div>
     </div>
   );
-};
-
-export default AdminOverviewPage;
+}

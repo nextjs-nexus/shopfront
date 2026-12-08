@@ -3,7 +3,7 @@
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Input } from '../ui/input';
 
-const AdminSearch = () => {
+export default function AdminSearch() {
   const pathname = usePathname();
   const formActionUrl = pathname.includes('/admin/orders')
     ? '/admin/orders'
@@ -30,6 +30,4 @@ const AdminSearch = () => {
       </button>
     </form>
   );
-};
-
-export default AdminSearch;
+}

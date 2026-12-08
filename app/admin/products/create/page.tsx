@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Create Product',
 };
 
-const CreateProductPage = async () => {
+export default async function CreateProductPage() {
   await requireAdmin();
   return (
     <>
@@ -15,6 +15,4 @@ const CreateProductPage = async () => {
       </div>
     </>
   );
-};
-
-export default CreateProductPage;
+}

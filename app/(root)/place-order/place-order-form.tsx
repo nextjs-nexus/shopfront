@@ -20,7 +20,7 @@ const PlaceOrderButton = () => {
   );
 };
 
-const PlaceOrderForm = () => {
+export default function PlaceOrderForm() {
   const router = useRouter();
 
   // Submitted as a form action so useFormStatus sees the pending state
@@ -38,6 +38,4 @@ const PlaceOrderForm = () => {
       <PlaceOrderButton />
     </form>
   );
-};
-
-export default PlaceOrderForm;
+}

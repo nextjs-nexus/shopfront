@@ -26,7 +26,7 @@ import { Card, CardContent } from '../ui/card';
 import Image from 'next/image';
 import { Checkbox } from '../ui/checkbox';
 
-const ProductForm = ({
+export default function ProductForm({
   type,
   product,
   productId,
@@ -34,7 +34,7 @@ const ProductForm = ({
   type: 'Create' | 'Update';
   product?: Product;
   productId?: string;
-}) => {
+}) {
   const router = useRouter();
   const { toast } = useToast();
 
@@ -378,6 +378,4 @@ const ProductForm = ({
       </form>
     </Form>
   );
-};
-
-export default ProductForm;
+}

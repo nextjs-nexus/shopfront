@@ -20,7 +20,7 @@ const SignInButton = () => {
   );
 };
 
-const CredentialsSignInForm = () => {
+export default function CredentialsSignInForm() {
   const [data, action] = useActionState(signInWithCredentials, {
     success: false,
     message: '',
@@ -72,6 +72,4 @@ const CredentialsSignInForm = () => {
       </div>
     </form>
   );
-};
-
-export default CredentialsSignInForm;
+}

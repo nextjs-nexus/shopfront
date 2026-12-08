@@ -12,13 +12,13 @@ type CardProduct = Product & {
   compareAtPrice?: string | null;
 };
 
-const ProductCard = ({
+export default function ProductCard({
   product,
   className,
 }: {
   product: CardProduct;
   className?: string;
-}) => {
+}) {
   const href = `/product/${product.slug}`;
   const subtitle =
     product.tastingNotes && product.tastingNotes.length > 0
@@ -72,6 +72,4 @@ const ProductCard = ({
       </div>
     </article>
   );
-};
-
-export default ProductCard;
+}

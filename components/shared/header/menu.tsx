@@ -10,7 +10,7 @@ import UserButton from './user-button';
 import CartButton from './cart-button';
 import { getMyCart } from '@/lib/actions/cart.actions';
 
-const Menu = async () => {
+export default async function Menu() {
   // Read the cart once and share the count with both menus
   const cart = await getMyCart();
 
@@ -51,6 +51,4 @@ const Menu = async () => {
       </nav>
     </div>
   );
-};
-
-export default Menu;
+}

@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 // own words, so they keep their full 21:9 shape and are never cropped. The
 // name pill sits on the photo only where the banner is tall enough to clear
 // those words; on smaller screens it drops below the photo.
-const FeaturedBanners = ({ products }: { products: Product[] }) => {
+export default function FeaturedBanners({ products }: { products: Product[] }) {
   const withBanner = products.filter((product) => product.banner);
 
   if (withBanner.length === 0) {
@@ -52,6 +52,4 @@ const FeaturedBanners = ({ products }: { products: Product[] }) => {
       ))}
     </div>
   );
-};
-
-export default FeaturedBanners;
+}

@@ -122,7 +122,7 @@ function DeleteButton({ item }: { item: CartItem }) {
   );
 }
 
-const CartTable = ({ cart }: { cart?: Cart }) => {
+export default function CartTable({ cart }: { cart?: Cart }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -225,6 +225,4 @@ const CartTable = ({ cart }: { cart?: Cart }) => {
       )}
     </>
   );
-};
-
-export default CartTable;
+}

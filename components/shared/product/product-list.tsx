@@ -1,7 +1,7 @@
 import ProductCard from './product-card';
 import { Product } from '@/types';
 
-const ProductList = ({
+export default function ProductList({
   data,
   title,
   limit,
@@ -9,7 +9,7 @@ const ProductList = ({
   data: Product[];
   title?: string;
   limit?: number;
-}) => {
+}) {
   const limitedData = limit ? data.slice(0, limit) : data;
 
   return (
@@ -26,6 +26,4 @@ const ProductList = ({
       )}
     </div>
   );
-};
-
-export default ProductList;
+}

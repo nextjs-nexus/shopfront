@@ -1,7 +1,7 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
 
-const CheckoutSteps = ({ current = 0 }) => {
+export default function CheckoutSteps({ current = 0 }) {
   return (
     <ol className='mb-12 flex flex-col items-center gap-2 md:flex-row md:justify-between'>
       {['User Login', 'Shipping Address', 'Payment Method', 'Place Order'].map(
@@ -27,6 +27,4 @@ const CheckoutSteps = ({ current = 0 }) => {
       )}
     </ol>
   );
-};
-
-export default CheckoutSteps;
+}
