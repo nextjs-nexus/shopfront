@@ -8,14 +8,16 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "db:seed": "tsx db/seed.ts",
     "images:generate": "tsx scripts/generate-product-images.ts",
     "photos:generate": "tsx scripts/generate-ai-photos.ts",
     "user:make-admin": "tsx scripts/make-admin.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test": "jest",
+    "test:watch": "jest -- watch"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
@@ -24,7 +26,7 @@
     "@prisma/adapter-neon": "^7.10.1",
     "@react-email/components": "^1.0.12",
     "@stripe/react-stripe-js": "^7.1.0",
-    "@stripe/stripe-js": "^10.4.0",
+    "@stripe/stripe-js": "^10.5.0",
     "@uploadthing/react": "^7.3.3",
     "bcrypt-ts-edge": "^3.0.1",
     "class-variance-authority": "^0.7.1",
@@ -36,7 +38,7 @@
     "radix-ui": "^1.8.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-hook-form": "^7.92.0",
+    "react-hook-form": "^7.93.0",
     "recharts": "^3.11.3",
     "resend": "^6.41.0",
     "server-only": "^0.0.1",
@@ -52,9 +54,9 @@
   },
   "devDependencies": {
     "@google/genai": "^3.6.1",
-    "@hookform/resolvers": "^7.0.10",
+    "@hookform/resolvers": "^7.0.12",
     "@prisma/client": "^7.10.1",
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/postcss": "4.3.3",
     "@types/jest": "^30.0.0",
     "@types/node": "^20.19.43",
     "@types/react": "^19",
@@ -76,7 +78,8 @@
     "@prisma/engines@7.10.1": true,
     "esbuild@0.28.2": true,
     "msgpackr-extract@3.0.7": true,
-    "@parcel/watcher@2.6.0": true
+    "@parcel/watcher@2.6.0": true,
+    "protobufjs@7.6.6": true
   },
   "overrides": {
     "cross-spawn": "^7.1.2",
